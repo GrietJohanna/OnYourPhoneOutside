@@ -51,7 +51,15 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services'])
       }
     }
   })
-
+  .state('tab.likes', {
+    url: '/likes',
+    views: {
+      'tab-likes': {
+        templateUrl: 'templates/tab-likes.html',
+        controller: 'LikesCtrl'
+      }
+    }
+  })
   .state('tab.chats', {
       url: '/chats',
       views: {
@@ -61,6 +69,15 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services'])
         }
       }
     })
+  .state('tab.activ', {
+    url: '/activ',
+    views: {
+      'tab-activ': {
+        templateUrl: 'templates/tab-activ.html',
+        controller: 'ActivCtrl'
+      }
+    }
+  })
     .state('tab.chat-detail', {
       url: '/chats/:chatId',
       views: {

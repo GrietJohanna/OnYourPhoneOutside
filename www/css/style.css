@@ -1,1 +1,7 @@
 /* Empty. Add your own CSS if you like */
+#Activities img{
+	max-width:120px;
+}
+#Activities .item-content{
+	padding-left: 136px;
+}
