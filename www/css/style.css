@@ -1,7 +1,69 @@
 /* Empty. Add your own CSS if you like */
-#Activities img{
+#activities img{
 	max-width:120px;
+	border-radius: 10%;
 }
-#Activities .item-content{
+#activities .item-content{
 	padding-left: 136px;
+}
+
+#profile h1, #profile h2, #profile h4 {
+	text-align: center;
+	font-weight: 600;
+}
+#profile h1 {
+	font-size: 24px;
+	text-transform: uppercase;
+}
+#profile h4 {
+	font-size : 16px;
+	color: #616161;
+}
+#profile h2{
+	font-size: 18px;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+#profile h3 {
+	font-size:17px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+#profile img.mugshot{
+	width: 100%;
+}
+#profile #overview {
+	width:100%;
+	height:200px;
+	background: no-repeat center/100% url("../img/assets/aqua-bg.jpg");
+
+}
+#profile #overview svg{
+	width: 100%;
+	height:100%;
+}
+#profile #overview circle{
+	stroke:white;
+	stroke-width:2;
+	fill:none;
+}
+#profile #overview text {
+	text-anchor: middle;
+	font-family: Verdana;
+	font-size: 50px;
+	fill:white;
+	transform:translateY(17px);
+	
+}
+
+.tags{
+	margin: 20px;
+	text-align: center;
+}
+.tags>span {
+	color : #32CD99 ; /*mediumaquamarine tinten*/
+	font-size: 20px;
+	font-weight:600;
+	text-transform: uppercase;
 }

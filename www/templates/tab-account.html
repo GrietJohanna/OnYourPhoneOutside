@@ -4,74 +4,72 @@
   	<!-- <div class="bar bar-header bar-balanced">
   		<h1 class="title">bar-balanced</h1>
 	</div> -->
-    <ion-list>
+    <!-- <ion-list> -->
 
+<div id="profile">
+    <img src="img/person_img.jpg" class="mugshot"/>
+    <h1>{{myProfile.name}}</h1>
 
-
-
-
-
-
-
-<!--     <ion-toggle  ng-model="settings.enableFriends">
-        Enable Friends
-    </ion-toggle> -->
-
-    <img src="img/person_img.jpg" width="100%"/>
-    <h1>Michael Gets</h1>
-    <h4>Sale Manager</h4>
+    <h4>{{myProfile.job}}</h4>
     <hr/>
-    <h3>Company, Brussels</h3>
+    <h3>{{myProfile.company}}, {{myProfile.location}}</h3>
+
+    <div id="overview">
+      <svg>
+        <circle cx="100" cy="100" r="50" stroke="white" fill="none"></circle>
+        <text x="100" y="100">21</text>
+        <circle cx="250" cy="100" r="50" stroke="white" fill="none"></circle>
+        <text x="250" y="100">5</text>
+        <circle cx="400" cy="100" r="50" stroke="white" fill="none"></circle>
+        <text x="400" y="100">3</text>
+      </svg>
 
 
-    <div class="button-bar bar-balanced">
-      <a class="button">Visited Activities</a> 
-      <a class="button">Second</a>
-      <a class="button">Third</a>
     </div>
 
+
     <h2>My Interests</h2>
-    <p> #Bowling #Batminton #Swimming #Yoga #Movies #Wine </p>
-
-
-
+    <div class="tags">
+      <span ng-repeat="tag in myProfile.interests">#{{tag.name}} </span>
+    </div>
 
     <hr/>
 
-	<div class="item item-divider">
-    Club &amp; Activities Created By Me
-  	</div>
+  <div class="item item-divider">
+    <h2>Club &amp; Activities Created By Me</h2>
+    </div>
 
 
-  	<!-- club,activity items -->
-  	<div class="list">
+    <!-- club,activity items -->
+    <div class="list">
 
     <a class="item item-thumbnail-left" href="#">
       <img src="img/activities/yoga1.jpg"/>
-      <h2>Yoga Weekend</h2>
+      <h3>Yoga Weekend</h3>
       <p>club Yoga</p>
     </a>
 
     <a class="item item-thumbnail-left" href="#">
       <img src="img/clubs/PYoga.jpg"/>
-      <h2>Club Yoga</h2>
+      <h3>Club Yoga</h3>
       <p>Straatnaam, brussel</p>
     </a>
 
     <a class="item item-thumbnail-left" href="#">
       <img src="img/activities/PIjsberenzwem.jpg"/>
-      <h2>Ijzberenzwem</h2>
+      <h3>Ijzberenzwem</h3>
       <p>club Ijzberenzwem</p>
     </a>
 
-	</div>
+  </div>
+</div>
 
 
 
 
 
     
-    </ion-list>
+    <!-- </ion-list> -->
 
   </ion-content>
 </ion-view>

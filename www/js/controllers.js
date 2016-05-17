@@ -1,7 +1,9 @@
 angular.module('starter.controllers', [])
 
 .controller('DashCtrl', function($scope) {})
-.controller('LikesCtrl', function($scope) {})
+.controller('LikesCtrl', function($scope,Me) {
+  $scope.likes = Me.interests;
+})
 .controller('ActivCtrl', function($scope) {})
 
 .controller('ChatsCtrl', function($scope, Chats) {
@@ -23,8 +25,10 @@ angular.module('starter.controllers', [])
   $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('AccountCtrl', function($scope) {
+.controller('AccountCtrl', function($scope,Me) {
   $scope.settings = {
     enableFriends: true
   };
+
+  $scope.myProfile = Me;
 });
