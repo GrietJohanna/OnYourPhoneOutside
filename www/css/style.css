@@ -6,6 +6,12 @@
 #activities .item-content{
 	padding-left: 136px;
 }
+#activities h2 {
+	font-weight: 600;
+}
+ .item-select{
+	min-height: 50px;
+}
 
 #profile h1, #profile h2, #profile h4 {
 	text-align: center;
@@ -40,8 +46,10 @@
 
 }
 #profile #overview svg{
-	width: 100%;
+	margin: 0 auto;
 	height:100%;
+	width:110px;
+	display: inline-block;
 }
 #profile #overview circle{
 	stroke:white;
@@ -66,4 +74,36 @@
 	font-size: 20px;
 	font-weight:600;
 	text-transform: uppercase;
+}
+#challenges .progress{
+	width: 100%;
+	border:1px solid lightgray;
+	display: inline-block;
+	height:16px;
+}
+
+
+#challenges .progress .done{
+	background-color: #32CD99;
+	height: 100%;
+	margin: auto 0;
+	width:40%;
+	float:left;
+}
+#challenges .progress span{
+	top: -20px;
+	display: inline-block;
+}
+
+/*overriding theme balanced to medium aquamarine*/
+
+ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active, ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.active, ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
+	color: #32CD99;
+}
+.tabs-striped.tabs-color-balanced .tab-item {
+	color: rgba(50,205,153, 0.4);
+}
+ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active, ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.active, ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
+	border-color: #32CD99;
+	color: #32CD99;
 }

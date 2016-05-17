@@ -3,22 +3,32 @@ angular.module('starter.services', [])
 
 .factory('Actor', function() {
   class Actor{
-      constructor(name){
+      constructor(name,{photo}){
         this.name = name;
+        this.photo = photo;
         this.interests = [];
         this.activities = [];
+        //this.myActivities = [];
       }
 
       addIntrest(interest){
         this.interests.push(interest);
       }
+      addActiv(activity){
+        this.activities.push(activity);
+      }
+      createActiv(activity){
+        activity.madeBy = this;
+        this.activities.push(activity);
+      }
+
     }
   return Actor;
 })
 .factory('Persoon', function(Actor) {
   class Persoon extends Actor{
-      constructor(name,{job,company,location}={job:"Employee",company:"",location:"België"}){
-        super(name);
+      constructor(name,{job,company,location,photo}={job:"Employee",company:"",location:"België",photo:"person_img.jpg"}){
+        super(name,{photo});
         this.job = job;
         this.company = company;
         this.location = location;
@@ -29,13 +39,27 @@ angular.module('starter.services', [])
 })
 .factory('Club', function(Actor) {
   class Club extends Actor{
-    constructor(name){
-      super(name);
+    constructor(name,{photo,location,streetname}={photo:"img/clubs/PYoga.jpg",location:"",streetname:""}){ //set default club foto
+      super(name,{photo});
+      this.location= location;
+      this.streetname = streetname;
     }
   }
   return Club;
 })
-.factory('Activity', function() {})
+.factory('Activity', function() {
+  class Activity{
+    constructor(name, {date,img,madeBy,when}= {img:"yoga1.jpg",madeBy:""}){ //img is optioneel, date is verplicht
+      this.name = name;
+      this.madeBy = madeBy;
+      this.when = when;
+      this.photo = "img/activities/"+img;
+
+
+    }
+  }
+  return Activity;
+})
 .factory('Interest', function() {
   class Interest {
       constructor(name){
@@ -44,7 +68,7 @@ angular.module('starter.services', [])
   }
   return Interest;    
 })
-.factory('Me', function(Persoon,Interest) {
+.factory('Me', function(Persoon,Interest,Club,Activity) {
   //this holds our global profile info
   //its a singleton, usually obtained from our backend
   var me = new Persoon("Michael Gets",{job:"Sales Manager",company:"Gets.inc",location:"Brussel"});
@@ -56,6 +80,24 @@ angular.module('starter.services', [])
   me.addIntrest(new Interest("Yoga"));
   me.addIntrest(new Interest("Movies"));
   me.addIntrest(new Interest("Wine"));
+
+  var yogaClub = new Club("Club Yoga");
+  yogaClub.addIntrest(new Interest("Yoga"));
+  //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
+  yogaClub.createActiv(new Activity("Yoga Weekend",{img:"yoga1.jpg",when: new Date(2016,4,30)}));
+  me.addActiv(yogaClub.activities[0]);
+  //kan ook zo
+  var oeveryoga = new Activity("Oever Yoga",{img:"oever.jpg"});
+  yogaClub.createActiv(oeveryoga);
+  me.addActiv(oeveryoga);
+
+  var Dijsberen = new Club("Deurnese Ijsberen");
+  var ijsberenzwem = new Activity("Ijsberenzwem",{img:"PIjsberenzwem.jpg"});
+  Dijsberen.createActiv(ijsberenzwem);
+  me.addActiv(ijsberenzwem);
+
+
+
 
 
 

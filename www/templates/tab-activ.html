@@ -1,19 +1,34 @@
 <ion-view view-title="Activities">
   <ion-content>
 
-  <ion-list id="activities">
-     <ion-item class="item-remove-animate item-thumbnail-left" 
-     type="item-text-wrap" href="#/">
-        <img src="img/activities/yoga1.jpg"/>
-        <h2>Yoga Weekend</h2>
-        <p>club Yoga</p>
+  <div class="item item-input item-select">
+      <select>
+        <option selected>Toekomstige</option>
+        <option>Voorbije</option>
+        <option>Toon alles</option>
+      </select>
+    </div>
 
-        <ion-option-button class="button-assertive" ng-click="remove(chat)">
+
+
+
+
+
+  <ion-list id="activities">
+
+      <ion-item ng-repeat="act in activities"
+      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/">
+        <img src="{{act.photo}}"/>
+        <h3>{{act.when | date : 'd MMM' }}</h3>
+        <h2>{{act.name}}</h2>
+        <p>{{act.madeBy.name}}</p>
+
+        <ion-option-button class="button-assertive" ng-click="remove(act)">
           Delete
         </ion-option-button>
       </ion-item>
 
-      <ion-item class="item-remove-animate item-thumbnail-left" 
+      <!-- <ion-item class="item-remove-animate item-thumbnail-left" 
      type="item-text-wrap" href="#/">
         <img src="img/clubs/PYoga.jpg"/>
       <h2>Club Yoga</h2>
@@ -22,41 +37,9 @@
         <ion-option-button class="button-assertive" ng-click="remove(chat)">
           Delete
         </ion-option-button>
-      </ion-item>
+      </ion-item> -->
 
-      <ion-item class="item-remove-animate item-thumbnail-left" 
-     type="item-text-wrap" href="#/">
-        <img src="img/activities/PIjsberenzwem.jpg"/>
-      <h2>Ijzberenzwem</h2>
-      <p>club Ijzberenzwem</p>
-
-        <ion-option-button class="button-assertive" ng-click="remove(chat)">
-          Delete
-        </ion-option-button>
-      </ion-item>
-  </ion-list>
-
-  <div class="list">
-
-    <a class="item item-thumbnail-left" href="#">
-      <img src="img/activities/yoga1.jpg"/>
-      <h2>Yoga Weekend</h2>
-      <p>club Yoga</p>
-    </a>
-
-    <a class="item item-thumbnail-left" href="#">
-      <img src="img/clubs/PYoga.jpg"/>
-      <h2>Club Yoga</h2>
-      <p>Straatnaam, brussel</p>
-    </a>
-
-    <a class="item item-thumbnail-left" href="#">
-      <img src="img/activities/PIjsberenzwem.jpg"/>
-      <h2>Ijzberenzwem</h2>
-      <p>club Ijzberenzwem</p>
-    </a>
-
-  </div>
+      
 
   </ion-content>
 </ion-view>
