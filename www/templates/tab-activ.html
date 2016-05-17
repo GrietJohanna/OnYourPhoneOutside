@@ -3,7 +3,7 @@
 
   <div class="item item-input item-select">
       <select>
-        <option selected>Toekomstige</option>
+        <option>Toekomstige</option>
         <option>Voorbije</option>
         <option>Toon alles</option>
       </select>
@@ -18,8 +18,8 @@
 
       <ion-item ng-repeat="act in activities"
       class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/">
-        <img src="{{act.photo}}"/>
-        <h3>{{act.when | date : 'd MMM' }}</h3>
+        <img ng-src="{{act.photo}}"/>
+        <h3>{{act.when | date : 'd MMM - ha' }}</h3>
         <h2>{{act.name}}</h2>
         <p>{{act.madeBy.name}}</p>
 
@@ -40,6 +40,6 @@
       </ion-item> -->
 
       
-
+    </ion-list>
   </ion-content>
 </ion-view>

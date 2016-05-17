@@ -84,7 +84,7 @@ angular.module('starter.services', [])
   var yogaClub = new Club("Club Yoga");
   yogaClub.addIntrest(new Interest("Yoga"));
   //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
-  yogaClub.createActiv(new Activity("Yoga Weekend",{img:"yoga1.jpg",when: new Date(2016,4,30)}));
+  yogaClub.createActiv(new Activity("Yoga Weekend",{img:"yoga1.jpg",when: new Date(2016,4,30,10)})); //30 may
   me.addActiv(yogaClub.activities[0]);
   //kan ook zo
   var oeveryoga = new Activity("Oever Yoga",{img:"oever.jpg"});
