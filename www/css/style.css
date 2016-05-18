@@ -1,14 +1,4 @@
 /* Empty. Add your own CSS if you like */
-#activities img{
-	max-width:120px;
-	border-radius: 10%;
-}
-#activities .item-content{
-	padding-left: 136px;
-}
-#activities h2 {
-	font-weight: 600;
-}
  .item-select{
 	min-height: 50px;
 }
@@ -41,8 +31,8 @@
 }
 #profile #overview {
 	width:100%;
-	height:220px;
-	background: no-repeat center/130% url("../img/assets/aqua-bg.jpg");
+	height:190px;
+	background: no-repeat center/140% url("../img/assets/aqua-bg.jpg");
 	display: flex;
 	flex-direction:row;
 	justify-content:space-around;
@@ -80,6 +70,20 @@
 	font-size: 20px;
 	font-weight:600;
 	text-transform: uppercase;
+}
+#activities img{
+	max-width:120px;
+	border-radius: 10%;
+}
+#activities .item-content{
+	padding-left: 136px;
+}
+#activities h2 {
+	font-weight: 600;
+	text-align: left;
+}
+#activities .tags{
+	color : #32CD99;
 }
 #challenges .progress{
 	width: 100%;

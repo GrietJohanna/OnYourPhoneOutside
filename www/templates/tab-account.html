@@ -16,29 +16,25 @@
 
     <div id="overview">
       <svg>
-       <circle cx="63" cy="100" r="45" stroke="white" fill="none"></circle>
-       <text x="63" y="100">21</text>
-       <text class="descr" x="63" y="145">Visited</text>
-       <text class="descr" x="63" y="160">Activities</text>
+       <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
+       <text x="63" y="70">21</text>
+       <text class="descr" x="63" y="125">Visited</text>
+       <text class="descr" x="63" y="140">Activities</text>
       </svg>
 
       <svg>
-        <circle cx="63" cy="100" r="45" stroke="white" fill="none"></circle>
-        <text x="63" y="100">5</text>
-        <text class="descr" x="63" y="145">Clubs</text>
-       <text class="descr" x="63" y="160">I am a member of</text>
+        <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
+        <text x="63" y="70">{{myProfile.clubs.length}}</text>
+        <text class="descr" x="63" y="125">Clubs</text>
+       <text class="descr" x="63" y="140">I am a member of</text>
       </svg>
 
       <svg>
-        <circle cx="63" cy="100" r="45" stroke="white" fill="none"></circle>
-        <text x="63" y="100">3</text>
-        <text class="descr" x="63" y="145">Activities</text>
-       <text class="descr" x="63" y="160">Organized by me</text>
+        <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
+        <text x="63" y="70">3</text>
+        <text class="descr" x="63" y="125">Activities</text>
+       <text class="descr" x="63" y="140">Organized by me</text>
       </svg>
-
-
-
-
     </div>
 
 
@@ -48,16 +44,12 @@
     </div>
 
     <hr/>
-
-  <div class="item item-divider">
     <h2>Club &amp; Activities Created By Me</h2>
-    </div>
-
 
     <!-- club,activity items -->
-    <div class="list">
+    <!-- <div class="list"> -->
 
-    <a class="item item-thumbnail-left" href="#">
+<!--     <a class="item item-thumbnail-left" href="#">
       <img src="img/activities/yoga1.jpg"/>
       <h3>Yoga Weekend</h3>
       <p>club Yoga</p>
@@ -73,10 +65,46 @@
       <img src="img/activities/PIjsberenzwem.jpg"/>
       <h3>Ijzberenzwem</h3>
       <p>club Ijzberenzwem</p>
-    </a>
+    </a> -->
+
+</div>
+
+    <!-- replacement -->
+    <ion-list id="activities">
+      <!-- my clubs -->
+      <ion-item ng-repeat="club in myProfile.clubs"
+      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" 
+      href="#/">
+        <img src="img/clubs/PYoga.jpg"/>
+        <h2>{{club.name}}</h2>
+        <p>{{club.streetname}}, {{club.location}}</p>
+        <span class="tags" ng-repeat="tag in club.interests">#{{tag.name}} </span>
+        
+
+        <ion-option-button class="button-assertive" ng-click="remove(chat)">
+          Delete
+        </ion-option-button>
+      </ion-item>
+
+
+      <!-- homemade activities -->
+      <ion-item ng-repeat="act in myProfile.activities | filter :isMine"
+      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/">
+        <img ng-src="{{act.photo}}"/>
+        <h3>{{act.when | date : 'd MMM - ha' }}</h3>
+        <h2>{{act.name}}</h2>
+        <p>{{act.madeBy.name}}</p>
+
+        <ion-option-button class="button-assertive" ng-click="remove(act)">
+          Delete
+        </ion-option-button>
+      </ion-item>
+
+
+      
+    </ion-list>
 
   </div>
-</div>
 
 
 

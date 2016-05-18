@@ -32,8 +32,11 @@ angular.module('starter.services', [])
         this.job = job;
         this.company = company;
         this.location = location;
+        this.clubs = [];
       }
-      
+      followClub(club){
+        this.clubs.push(club);
+      }
     }
     return Persoon;
 })
@@ -81,7 +84,7 @@ angular.module('starter.services', [])
   me.addIntrest(new Interest("Movies"));
   me.addIntrest(new Interest("Wine"));
 
-  var yogaClub = new Club("Club Yoga");
+  var yogaClub = new Club("Club Yoga",{streetname:"Hopstraat 40",location:"Brussel"});
   yogaClub.addIntrest(new Interest("Yoga"));
   //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
   yogaClub.createActiv(new Activity("Yoga Weekend",{img:"yoga1.jpg",when: new Date(2016,4,30,10)})); //30 may
@@ -95,6 +98,11 @@ angular.module('starter.services', [])
   var ijsberenzwem = new Activity("Ijsberenzwem",{img:"PIjsberenzwem.jpg"});
   Dijsberen.createActiv(ijsberenzwem);
   me.addActiv(ijsberenzwem);
+  me.followClub(yogaClub);
+
+  me.createActiv(
+    new Activity("Run after work",{img:"casualrun.jpg",when: new Date(2016,4,20,17,30)}
+      ));
 
 
 
