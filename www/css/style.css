@@ -117,3 +117,41 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active, ion-
 	border-color: #32CD99;
 	color: #32CD99;
 }
+/*3d card flip 360 as requested*/
+.content {
+	-webkit-transition: -webkit-transform 1s;
+	-webkit-perspective: 600px;
+}
+.content .view-container {
+	-webkit-transform-style: preserve-3d;
+	-webkit-backface-visibility: hidden;
+	-webkit-transition: all 1s ease-in-out;
+}
+.content .view-container.ng-enter {
+    -webkit-transform: rotateY(-180deg);
+}
+.content .view-container.ng-enter-active {
+	-webkit-transform: rotateY(0deg);
+}
+.content .view-container.ng-leave {
+	-webkit-transform: rotateY(0deg);
+}
+.content .view-container.ng-leave-active {
+	-webkit-transform: rotateY(180deg);
+}
+
+
+#activities ion-item img:hover {
+	transform-style: preserve-3d;
+	transform:rotateY(1turn);
+	transition: all 1s ease-in-out;
+}
+
+.tags>span.ng-enter-stagger {
+  -webkit-animation-delay:200ms;
+  animation-delay:200ms;
+
+  /* override to make sure it's not inherited from other styles */
+  -webkit-animation-duration:0;
+  animation-duration:0;
+}

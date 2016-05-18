@@ -74,7 +74,7 @@
       <!-- my clubs -->
       <ion-item ng-repeat="club in myProfile.clubs"
       class="item-remove-animate item-thumbnail-left" type="item-text-wrap" 
-      href="#/">
+      ng-href="#/tab/chats">
         <img src="img/clubs/PYoga.jpg"/>
         <h2>{{club.name}}</h2>
         <p>{{club.streetname}}, {{club.location}}</p>
@@ -89,7 +89,7 @@
 
       <!-- homemade activities -->
       <ion-item ng-repeat="act in myProfile.activities | filter :isMine"
-      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/">
+      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" ng-href="#/tab/chats" ng-animate>
         <img ng-src="{{act.photo}}"/>
         <h3>{{act.when | date : 'd MMM - ha' }}</h3>
         <h2>{{act.name}}</h2>

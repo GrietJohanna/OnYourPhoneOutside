@@ -33,5 +33,5 @@ angular.module('starter.controllers', [])
   //filter for activities, non-shared across views
   $scope.isMine =function(value, index, array){
     return value.madeBy === Me;
-  }
+  };
 });
