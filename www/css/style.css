@@ -85,6 +85,7 @@
 #activities .tags{
 	color : #32CD99;
 }
+/*mock css*/
 #challenges .progress{
 	width: 100%;
 	border:1px solid lightgray;
@@ -97,8 +98,14 @@
 	background-color: #32CD99;
 	height: 100%;
 	margin: auto 0;
-	width:40%;
 	float:left;
+}
+#challenges .progress .done.0{
+	width:40%;
+}
+#challenges .progress .done.40{
+}
+#challenges .progress .done.80{
 }
 #challenges .progress span{
 	top: -20px;
@@ -117,6 +124,11 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active, ion-
 	border-color: #32CD99;
 	color: #32CD99;
 }
+/*custom icon*/
+.icon-moov-it-header{
+	margin-top:6px !important;
+}
+
 /*3d card flip 360 as requested*/
 .content {
 	-webkit-transition: -webkit-transform 1s;
