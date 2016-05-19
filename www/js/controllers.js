@@ -29,9 +29,9 @@ angular.module('starter.controllers', [])
 
 .controller('AccountCtrl', function($scope,Me) {
   $scope.myProfile = Me;
-
   //filter for activities, non-shared across views
   $scope.isMine =function(value, index, array){
     return value.madeBy === Me;
   };
+  
 });
