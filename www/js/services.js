@@ -37,6 +37,9 @@ angular.module('starter.services', [])
       followClub(club){
         this.clubs.push(club);
       }
+      unfollowClub(club){
+        this.clubs.splice(this.clubs.indexOf(club), 1);
+      }
     }
     return Persoon;
 })
@@ -84,21 +87,23 @@ angular.module('starter.services', [])
   me.addIntrest(new Interest("Movies"));
   me.addIntrest(new Interest("Wine"));
 
-  var yogaClub = new Club("Club Yoga",{streetname:"Hopstraat 40",location:"Brussel"});
+  var yogaClub = new Club("Club Yoga",{streetname:"Hopstraat 40",location:"Brussel",photo:"img/clubs/PYoga.jpg"});
   yogaClub.addIntrest(new Interest("Yoga"));
   //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
   yogaClub.createActiv(new Activity("Yoga Weekend",{img:"yoga1.jpg",when: new Date(2016,4,30,10)})); //30 may
   me.addActiv(yogaClub.activities[0]);
   //kan ook zo
-  var oeveryoga = new Activity("Oever Yoga",{img:"oever.jpg"});
+  var oeveryoga = new Activity("Oever Yoga",{img:"oever.jpg",when: new Date(2016,4,15,14)});
   yogaClub.createActiv(oeveryoga);
   me.addActiv(oeveryoga);
 
-  var Dijsberen = new Club("Deurnese Ijsberen");
-  var ijsberenzwem = new Activity("Ijsberenzwem",{img:"PIjsberenzwem.jpg"});
+  var Dijsberen = new Club("Deurnese Ijsberen",{photo:"img/activities/PIjsberenzwem.jpg",streetname:"Unitaslaan",location:"Antwerpen"});
+  Dijsberen.addIntrest(new Interest("Swimming"));
+  var ijsberenzwem = new Activity("Ijsberenzwem",{img:"PIjsberenzwem.jpg",when: new Date(2016,2,13,20)});
   Dijsberen.createActiv(ijsberenzwem);
   me.addActiv(ijsberenzwem);
   me.followClub(yogaClub);
+  me.followClub(Dijsberen);
 
   me.createActiv(
     new Activity("Run after work",{img:"casualrun.jpg",when: new Date(2016,4,20,17,30)}

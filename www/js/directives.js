@@ -4,7 +4,6 @@ angular.module('starter.directives', [])
     return {
       restrict: 'A',
       link: function postLink(scope, element, attrs) {
-        console.log(element);
         //scope.anim = "rotate-picture";
         scope.animate = function(){
           scope.anim = "rotate-picture";
@@ -13,7 +12,7 @@ angular.module('starter.directives', [])
             $location.path(attrs.rotatePicture);
           }, 1000); //corresponds with css anim time
 
-        }
+        };
 
       }
     };

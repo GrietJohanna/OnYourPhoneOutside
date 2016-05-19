@@ -45,43 +45,19 @@
 
     <hr/>
     <h2>Club &amp; Activities Created By Me</h2>
-
-    <!-- club,activity items -->
-    <!-- <div class="list"> -->
-
-<!--     <a class="item item-thumbnail-left" href="#">
-      <img src="img/activities/yoga1.jpg"/>
-      <h3>Yoga Weekend</h3>
-      <p>club Yoga</p>
-    </a>
-
-    <a class="item item-thumbnail-left" href="#">
-      <img src="img/clubs/PYoga.jpg"/>
-      <h3>Club Yoga</h3>
-      <p>Straatnaam, brussel</p>
-    </a>
-
-    <a class="item item-thumbnail-left" href="#">
-      <img src="img/activities/PIjsberenzwem.jpg"/>
-      <h3>Ijzberenzwem</h3>
-      <p>club Ijzberenzwem</p>
-    </a> -->
-
 </div>
-
-    <!-- replacement -->
     <ion-list id="activities">
       <!-- my clubs -->
       <ion-item ng-repeat="club in myProfile.clubs"
         rotate-picture="/tab/chats" ng-click="animate()"
       class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
-        <img src="img/clubs/PYoga.jpg" ng-class ="anim"/>
+        <img ng-src="{{club.photo}}" ng-class ="anim"/>
         <h2>{{club.name}}</h2>
         <p>{{club.streetname}}, {{club.location}}</p>
         <span class="tags" ng-repeat="tag in club.interests">#{{tag.name}} </span>
         
 
-        <ion-option-button class="button-assertive" ng-click="remove(chat)">
+        <ion-option-button class="button-assertive" ng-click="unfollow(club)">
           Delete
         </ion-option-button>
       </ion-item>

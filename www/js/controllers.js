@@ -6,6 +6,19 @@ angular.module('starter.controllers', [])
 })
 .controller('ActivCtrl', function($scope,Me) {
   $scope.activities = Me.activities;
+  $scope.time= "all";
+
+  $scope.filterTime =function(value, index, array){
+    console.log($scope.time);
+    var sel = $scope.time;
+    if( sel != "future" && sel !="past" ) return true;
+    if( sel == "future") {
+      return (value.when > new Date());
+    }
+    if( sel == "past") {
+      return (value.when < new Date());
+    }
+  };
 })
 
 .controller('ChatsCtrl', function($scope, Chats) {
@@ -32,5 +45,8 @@ angular.module('starter.controllers', [])
   //filter for activities, non-shared across views
   $scope.isMine =function(value, index, array){
     return value.madeBy === Me;
+  };
+  $scope.unfollow = function(club) {
+    Me.unfollowClub(club);
   };
 });
