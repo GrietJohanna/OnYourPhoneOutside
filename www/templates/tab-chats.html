@@ -1,7 +1,7 @@
-<ion-view view-title="Chats" hide-nav-bar="true">
+<ion-view view-title="Notificaties" hide-nav-bar="true">
   <ion-content>
-    <ion-list>
-      <ion-item class="item-remove-animate item-avatar item-icon-right" ng-repeat="chat in chats" type="item-text-wrap" href="#/tab/chats/{{chat.id}}">
+    <ion-list id="activities">
+      <ion-item class="item-remove-animate item-thumbnail-left" ng-repeat="chat in chats" type="item-text-wrap" href="#/tab/chats/{{chat.id}}">
         <img ng-src="{{chat.face}}"/>
         <h2>{{chat.name}}</h2>
         <p>{{chat.lastText}}</p>

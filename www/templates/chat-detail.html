@@ -5,10 +5,14 @@
   The Friends service returns an array of friend data
 -->
 <ion-view view-title="{{chat.name}}">
-  <ion-content class="padding">
-    <img ng-src="{{chat.face}}" style="width: 64px; height: 64px"/>
+  <ion-content class="padding" id="chatdetails">
+    <img class="big" ng-src="{{chat.face}}"/>
+    <img class="person"ng-src="{{chat.detailPic}}"/>
     <p>
       {{chat.lastText}}
     </p>
+    <h3>{{chat.body}}</h3>
+
+    <h3>{{chat.name}}</h3>
   </ion-content>
 </ion-view>

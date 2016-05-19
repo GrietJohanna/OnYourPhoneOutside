@@ -16,22 +16,22 @@
 
     <div id="overview">
       <svg>
-       <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
-       <text x="63" y="70">21</text>
+       <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
+       <text x="63" y="80">21</text>
        <text class="descr" x="63" y="125">Visited</text>
        <text class="descr" x="63" y="140">Activities</text>
       </svg>
 
       <svg>
-        <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
-        <text x="63" y="70">{{myProfile.clubs.length}}</text>
+        <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
+        <text x="63" y="80">{{myProfile.clubs.length}}</text>
         <text class="descr" x="63" y="125">Clubs</text>
        <text class="descr" x="63" y="140">I am a member of</text>
       </svg>
 
       <svg>
-        <circle cx="63" cy="70" r="45" stroke="white" fill="none"></circle>
-        <text x="63" y="70">3</text>
+        <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
+        <text x="63" y="80">3</text>
         <text class="descr" x="63" y="125">Activities</text>
        <text class="descr" x="63" y="140">Organized by me</text>
       </svg>
@@ -73,9 +73,9 @@
     <ion-list id="activities">
       <!-- my clubs -->
       <ion-item ng-repeat="club in myProfile.clubs"
-      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" 
-      ng-href="#/tab/chats">
-        <img src="img/clubs/PYoga.jpg"/>
+        rotate-picture="/tab/chats" ng-click="animate()"
+      class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+        <img src="img/clubs/PYoga.jpg" ng-class ="anim"/>
         <h2>{{club.name}}</h2>
         <p>{{club.streetname}}, {{club.location}}</p>
         <span class="tags" ng-repeat="tag in club.interests">#{{tag.name}} </span>

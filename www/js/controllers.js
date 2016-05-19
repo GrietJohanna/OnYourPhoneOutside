@@ -27,11 +27,10 @@ angular.module('starter.controllers', [])
   $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('AccountCtrl', function($scope,Me) {
+.controller('AccountCtrl', function($scope,Me,$animate) {
   $scope.myProfile = Me;
   //filter for activities, non-shared across views
   $scope.isMine =function(value, index, array){
     return value.madeBy === Me;
   };
-  
 });

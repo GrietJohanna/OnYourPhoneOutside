@@ -122,29 +122,71 @@ angular.module('starter.services', [])
   // Some fake testing data
   var chats = [{
     id: 0,
-    name: 'Ben Sparrow',
-    lastText: 'You on your way?',
-    face: 'img/ben.png'
+    name: 'Club Yoga',
+    lastText: 'You have been invited to join an activity',
+    body: `
+        Beste,
+        Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
+        Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
+        Met vriendelijke groeten,`,
+    detailPic: 'img/adam.jpg',
+    face: 'img/activities/PIjsberenzwem.jpg'
   }, {
     id: 1,
-    name: 'Max Lynx',
-    lastText: 'Hey, it\'s me',
-    face: 'img/max.png'
+    name: 'Club Yoga',
+    lastText: 'Your club has a new activity',
+    face: 'img/clubs/PYoga.jpg',
+    body: `
+        Beste,
+        Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
+        Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
+        Met vriendelijke groeten,`,
+    detailPic: 'img/max.png',
   }, {
     id: 2,
-    name: 'Adam Bradleyson',
-    lastText: 'I should buy a boat',
-    face: 'img/adam.jpg'
+    name: 'Adam Bradleyson - Club Yoga',
+    lastText: 'There is a message form your ambassador',
+    face: 'img/assets/sms_f.jpg',
+    body: `
+        Beste,
+        Voortaan heeft uw lidmaadschap recht op gratis gebruik van de water automaten in onze faciliteiten.
+        U hoeft hiervoor niets te doen, om water te verkrijgen hoeft u slechts uw lidkaart te schannen aan onze nieuwe automaten.
+        Veel plezier,`,
+    detailPic: 'img/mike.png',
   }, {
     id: 3,
     name: 'Perry Governor',
-    lastText: 'Look at my mukluks!',
-    face: 'img/perry.png'
+    lastText: 'You have been invited to join an activity',
+    face: 'img/activities/yoga1.jpg',
+    body: `
+        Beste,
+        Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
+        Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
+        Met vriendelijke groeten,`,
+    detailPic: 'img/perry.png',
   }, {
     id: 4,
-    name: 'Mike Harrington',
-    lastText: 'This is wicked good ice cream.',
-    face: 'img/mike.png'
+    name: 'Deurnese Ijsberen',
+    lastText: 'You have been invited to join an activity',
+    face: 'img/activities/PIjsberenzwem.jpg',
+    body: `
+        Beste,
+        Elk jaar houden wij een nieuwjaarsduik.
+        Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
+        Met vriendelijke groeten,`,
+    detailPic: 'img/mike.png',
+  },{
+    id: 5,
+    name: 'Deurnese Ijsberen',
+    lastText: 'There is a message form your ambassador',
+    face: 'img/assets/sms_f.jpg',
+    body: `
+        Beste,
+        Onze jaarlijkse nieuwjaarsduik komt er weer aan.
+        Zoals u weet is dit een hoogtepunt voor onze organisatie.
+        Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
+        Met vriendelijke groeten,`,
+    detailPic: 'img/perry.png',
   }];
 
   return {
