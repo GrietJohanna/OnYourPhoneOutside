@@ -1,93 +1,92 @@
 <ion-view view-title="Account" hide-nav-bar="true">
-  <ion-content>
+    <ion-content>
 
-  	<!-- <div class="bar bar-header bar-balanced">
+        <!-- <div class="bar bar-header bar-balanced">
   		<h1 class="title">bar-balanced</h1>
 	</div> -->
-    <!-- <ion-list> -->
+        <!-- <ion-list> -->
 
-<div id="profile">
-    <img src="img/person_img.jpg" class="mugshot"/>
-    <h1>{{myProfile.name}}</h1>
+        <div id="profile">
+            <div class="mugshot-container">
+                <img src="{{myProfile.photo || 'img/person_img.jpg'}}" class="mugshot" />
+            </div>
+            <h1>{{myProfile.name}}</h1>
 
-    <h4>{{myProfile.job}}</h4>
-    <hr/>
-    <h3>{{myProfile.company}}, {{myProfile.location}}</h3>
+            <h4>{{myProfile.job}}</h4>
+            <hr/>
+            <h3>{{myProfile.company}}, {{myProfile.location}}</h3>
 
-    <div id="overview">
-      <svg>
+            <div id="overview">
+                <svg>
        <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
        <text x="63" y="80">21</text>
        <text class="descr" x="63" y="125">Visited</text>
        <text class="descr" x="63" y="140">Activities</text>
       </svg>
 
-      <svg>
+                <svg>
         <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
         <text x="63" y="80">{{myProfile.clubs.length}}</text>
         <text class="descr" x="63" y="125">Clubs</text>
        <text class="descr" x="63" y="140">I am a member of</text>
       </svg>
 
-      <svg>
+                <svg>
         <circle cx="63" cy="80" r="45" stroke="white" fill="none"></circle>
         <text x="63" y="80">3</text>
         <text class="descr" x="63" y="125">Activities</text>
        <text class="descr" x="63" y="140">Organized by me</text>
       </svg>
-    </div>
+            </div>
 
 
-    <h2>My Interests</h2>
-    <div class="tags">
-      <span ng-repeat="tag in myProfile.interests">#{{tag.name}} </span>
-    </div>
+            <h2>My Interests</h2>
+            <div class="tags">
+                <span ng-repeat="tag in myProfile.interests">#{{tag.name}} </span>
+            </div>
 
-    <hr/>
-    <h2>Club &amp; Activities Created By Me</h2>
-</div>
-    <ion-list id="activities">
-      <!-- my clubs -->
-      <ion-item ng-repeat="club in myProfile.clubs"
-        rotate-picture="/tab/chats" ng-click="animate()"
-      class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
-        <img ng-src="{{club.photo}}" ng-class ="anim"/>
-        <h2>{{club.name}}</h2>
-        <p>{{club.streetname}}, {{club.location}}</p>
-        <span class="tags" ng-repeat="tag in club.interests">#{{tag.name}} </span>
-        
-
-        <ion-option-button class="button-assertive" ng-click="unfollow(club)">
-          Delete
-        </ion-option-button>
-      </ion-item>
+            <hr/>
+            <h2>Club &amp; Activities Created By Me</h2>
+        </div>
+        <ion-list id="activities">
+            <!-- my clubs -->
+            <ion-item ng-repeat="club in myProfile.clubs" rotate-picture="/tab/chats" ng-click="animate()" class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+                <img ng-src="{{club.photo}}" ng-class="anim" />
+                <h2>{{club.name}}</h2>
+                <p>{{club.streetname}}, {{club.location}}</p>
+                <span class="tags" ng-repeat="tag in club.interests">#{{tag.name}} </span>
 
 
-      <!-- homemade activities -->
-      <ion-item ng-repeat="act in myProfile.activities | filter :isMine"
-      class="item-remove-animate item-thumbnail-left" type="item-text-wrap" ng-href="#/tab/chats" ng-animate>
-        <img ng-src="{{act.photo}}"/>
-        <h3>{{act.when | date : 'd MMM - ha' }}</h3>
-        <h2>{{act.name}}</h2>
-        <p>{{act.madeBy.name}}</p>
-
-        <ion-option-button class="button-assertive" ng-click="remove(act)">
-          Delete
-        </ion-option-button>
-      </ion-item>
+                <ion-option-button class="button-assertive" ng-click="unfollow(club)">
+                    Delete
+                </ion-option-button>
+            </ion-item>
 
 
-      
-    </ion-list>
+            <!-- homemade activities -->
+            <ion-item ng-repeat="act in myProfile.activities | filter :isMine" class="item-remove-animate item-thumbnail-left" type="item-text-wrap" ng-href="#/tab/chats" ng-animate>
+                <img ng-src="{{act.photo}}" />
+                <h3>{{act.when | date : 'd MMM - ha' }}</h3>
+                <h2>{{act.name}}</h2>
+                <p>{{act.madeBy.name}}</p>
 
-  </div>
+                <ion-option-button class="button-assertive" ng-click="remove(act)">
+                    Delete
+                </ion-option-button>
+            </ion-item>
+
+
+
+        </ion-list>
+
+        </div>
 
 
 
 
 
-    
-    <!-- </ion-list> -->
 
-  </ion-content>
+        <!-- </ion-list> -->
+
+    </ion-content>
 </ion-view>

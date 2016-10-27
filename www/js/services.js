@@ -91,6 +91,7 @@ angular.module('starter.services', ['ngResource'])
         return {
             activities: $resource(host + "/activity/:id", {}, {}),
             clubs: $resource(host + "/club/:id", {}, {}),
+            users: $resource(host + "/user/:id", {}, {})
         }
     })
     .factory('ActivityService', function(Activity, CommunityService) {
@@ -113,6 +114,8 @@ angular.module('starter.services', ['ngResource'])
         });
         return clubs;
     })
+    .factory('UserService', function(User, CommunityService) {})
+
     .factory('PersoonRepo', function() {
         var personen = [];
         return personen;

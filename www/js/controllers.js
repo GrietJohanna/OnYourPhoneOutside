@@ -9,7 +9,7 @@ angular.module('starter.controllers', [])
             }, $scope.clubs);
         });
     })
-    .controller('ChallengesCtrl', function($scope, Me, club) {
+    .controller('ChallengesCtrl', function($scope) {
         $scope.likes = Me.interests;
     })
     .controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser) {
@@ -58,7 +58,7 @@ angular.module('starter.controllers', [])
     $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('AccountCtrl', function($scope, Me, $animate, AppUser) {
+.controller('AccountCtrl', function($scope, Me, $animate, AppUser, CommunityService) {
     $scope.myProfile = Me;
     //filter for activities, non-shared across views
     $scope.isMine = function(value, index, array) {
@@ -66,5 +66,33 @@ angular.module('starter.controllers', [])
     };
     $scope.unfollow = function(club) {
         Me.unfollowClub(club);
+    };
+    // var users = []; 
+    // var communtiy = CommunityService.users.query({ "limit": 500 }, function() {
+    //     user.forEach(function(element) {
+    //         var fom = "https://fom.moov-it.eu";
+    //         this.createActiv(new Activity(element.name, { img: fom + "" + element.picture, when: new Date(element.start_date) }));
+    //     }, users)
+    //     Me = $scope.myProfile;
+    // });
+    var fom = "https://fom.moov-it.eu";
+    var user = CommunityService.users.get({ id: 3 }, function() {
+        $scope.myProfile.name = user.name;
+        $scope.myProfile.photo = fom + "" + user.picture;
+    });
+
+
+
+
+    $scope.filterTime = function(value, index, array) {
+        console.log($scope.time);
+        var sel = $scope.time;
+        if (sel != "future" && sel != "past") return true;
+        if (sel == "future") {
+            return (value.when > new Date());
+        }
+        if (sel == "past") {
+            return (value.when < new Date());
+        }
     };
 });
