@@ -4,7 +4,7 @@ angular.module('starter.controllers', [])
     .controller('ChallengesCtrl', function($scope, Me) {
         $scope.likes = Me.interests;
     })
-    .controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity) {
+    .controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser) {
         $scope.me = Me;
         //$scope.activties = Community.getActivities();
         $scope.time = "all";
@@ -16,17 +16,10 @@ angular.module('starter.controllers', [])
         var activities = CommunityService.activities.query({ "limit": 500 }, function() {
             activities.forEach(function(element) {
                 var fom = "https://fom.moov-it.eu";
-                $scope.me.addActiv(new Activity(element.name, { img: fom + "" + element.picture, when: new Date(element.start_date) }));
-            }, this)
+                this.createActiv(new Activity(element.name, { img: fom + "" + element.picture, when: new Date(element.start_date) }));
+            }, $scope.me)
+            Me = $scope.me;
         });
-
-
-
-
-
-
-
-
         $scope.filterTime = function(value, index, array) {
             console.log($scope.time);
             var sel = $scope.time;
@@ -59,7 +52,7 @@ angular.module('starter.controllers', [])
     $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('AccountCtrl', function($scope, Me, $animate) {
+.controller('AccountCtrl', function($scope, Me, $animate, AppUser) {
     $scope.myProfile = Me;
     //filter for activities, non-shared across views
     $scope.isMine = function(value, index, array) {
