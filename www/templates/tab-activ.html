@@ -1,26 +1,25 @@
 <ion-view view-title="Activities" hide-nav-bar="true">
-  <ion-content>
+    <ion-content>
 
-  <div class="item item-input item-select">
-      <select ng-model="$parent.time">
+        <div class="item item-input item-select">
+            <select ng-model="$parent.time">
         <option value="future">Toekomstige</option>
         <option value="all">Toon alles</option>
         <option value="past">Voorbije</option>
       </select>
-    </div>
-  <ion-list id="activities">
-      <ion-item ng-repeat="act in getActivities()| orderBy: 'when'|filter : filterTime"
-      class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
-        <img ng-src="{{act.photo}}"/>
-        <h3>{{act.when | date : 'd MMM - ha' }}</h3>
-        <h2>{{act.name}}</h2>
-        <p>{{act.madeBy.name}}</p>
+        </div>
+        <ion-list id="activities">
+            <ion-item ng-repeat="act in getActivities()| orderBy: 'when'|filter : filterTime" class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+                <img ng-src="{{act.photo}}" />
+                <h3>{{act.when | date : 'd MMM - ha' }}</h3>
+                <h2>{{act.name}}</h2>
+                <p>{{act.madeBy.name}}</p>
 
-        <ion-option-button class="button-assertive" ng-click="remove(act)">
-          Delete
-        </ion-option-button>
-      </ion-item>
-      
-    </ion-list>
-  </ion-content>
+                <ion-option-button class="button-assertive" ng-click="remove(act)">
+                    Delete
+                </ion-option-button>
+            </ion-item>
+
+        </ion-list>
+    </ion-content>
 </ion-view>

@@ -1,14 +1,20 @@
 angular.module('starter.controllers', [])
 
-.controller('DashCtrl', function($scope) {})
-    .controller('ChallengesCtrl', function($scope, Me) {
+.controller('DashCtrl', function($scope, CommunityService, Club) {
+        $scope.clubs = [];
+        var community = CommunityService.clubs.query({ "limit": 500 }, function() {
+            community.forEach(function(element) {
+                var fom = "https://fom.moov-it.eu";
+                this.push(new Club(element.name, { photo: fom + "" + element.picture }));
+            }, $scope.clubs);
+        });
+    })
+    .controller('ChallengesCtrl', function($scope, Me, club) {
         $scope.likes = Me.interests;
     })
     .controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser) {
         $scope.me = Me;
-        //$scope.activties = Community.getActivities();
         $scope.time = "all";
-        // $scope.user = Community.getMe();
 
         $scope.getActivities = function() {
             return $scope.me.activities;
