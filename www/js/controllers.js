@@ -55,8 +55,13 @@ angular.module('starter.controllers', [])
 })
 
 .controller('ChatDetailCtrl', function($scope, $stateParams, Chats) {
-    $scope.chat = Chats.get($stateParams.chatId);
-})
+        $scope.chat = Chats.get($stateParams.chatId);
+    })
+    .controller('LoginCtrl', function($scope, $state) {
+        $scope.login = function() {
+            $state.go('tab.dash');
+        }
+    })
 
 .controller('AccountCtrl', function($scope, Me, $animate, AppUser, CommunityService) {
     $scope.myProfile = Me;
@@ -76,7 +81,7 @@ angular.module('starter.controllers', [])
     //     Me = $scope.myProfile;
     // });
     var fom = "https://fom.moov-it.eu";
-    var user = CommunityService.users.get({ id: 3 }, function() {
+    var user = CommunityService.users.get({ id: 31 }, function() {
         $scope.myProfile.name = user.name;
         $scope.myProfile.photo = fom + "" + user.picture;
     });
