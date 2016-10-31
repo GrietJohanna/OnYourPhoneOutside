@@ -23,11 +23,31 @@ angular.module('starter.services', ['ngResource'])
 
     })
     .factory('CommunityService', function($resource) {
-        var host = "http://localhost:1337";
+        var host = "https://fom.moov-it.eu/api";
+        var setTenant = function(subdomain) {
+            // if input is alphabetical word
+            if (subdomain.match(/\w+/)) {
+                host = "https://" + subdomain + ".moov-it.eu/api";
+            }
+        }
+
+        var login = function(username, pass) {
+            var authdata = Base64.encode(name + ':' + pw);
+            var req = {
+                method: 'GET',
+                url: "https://" + host + '/api/',
+                headers: { 'Authorization': 'Basic ' + authdata }
+            };
+            return $http(req);
+        }
+
         return {
             activities: $resource(host + "/activity/:id", {}, {}),
             clubs: $resource(host + "/club/:id", {}, {}),
-            users: $resource(host + "/user/:id", {}, {})
+            users: $resource(host + "/user/:id", {}, {}),
+            login: login,
+            setTenant: setTenant,
+
         }
     })
     .factory('ActivityService', function(Activity, CommunityService) {
@@ -50,7 +70,6 @@ angular.module('starter.services', ['ngResource'])
         });
         return clubs;
     })
-    .factory('UserService', function(User, CommunityService) {})
 
 .factory('PersoonRepo', function() {
         var personen = [];
@@ -240,7 +259,7 @@ angular.module('starter.services', ['ngResource'])
                 var authdata = Base64.encode(name + ':' + pw);
                 var req = {
                     method: 'GET',
-                    url: 'http://demo.moovit.eu/api/',
+                    url: 'https://fom.moov-it.eu/api/',
                     headers: { 'Authorization': 'Basic ' + authdata }
                 };
 

@@ -81,13 +81,14 @@ angular.module('starter.controllers', [])
     $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup) {
+.controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService) {
     $scope.data = {};
 
     $scope.login = function(data) {
         AuthService.login(data.username, data.password).then(function(authenticated) {
             $state.go('tab.dash', {}, { reload: true });
             $scope.setCurrentUsername(data.username);
+            CommunityService.setTenant(data.tenant);
 
         }, function(err) {
             var alertPopup = $ionicPopup.alert({
