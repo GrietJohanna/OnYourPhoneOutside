@@ -1,76 +1,12 @@
 //ES2015 Below, don't freak out
 angular.module('starter.services', ['ngResource'])
-
-.factory('Actor', function() {
-        class Actor {
-            constructor(name, { photo }) {
-                this.name = name;
-                this.photo = photo;
-                this.interests = [];
-                this.activities = [];
-                //this.myActivities = [];
-            }
-
-            addIntrest(interest) {
-                this.interests.push(interest);
-            }
-            addActiv(activity) {
-                this.activities.push(activity);
-            }
-            createActiv(activity) {
-                activity.madeBy = this;
-                this.activities.push(activity);
-            }
-
-        }
-        return Actor;
+    .constant('AUTH_EVENTS', {
+        notAuthenticated: 'auth-not-authenticated',
+        notAuthorized: 'auth-not-authorized'
     })
-    .factory('Persoon', function(Actor) {
-        class Persoon extends Actor {
-            constructor(name, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
-                super(name, { photo });
-                this.job = job;
-                this.company = company;
-                this.location = location;
-                this.clubs = [];
-            }
-            followClub(club) {
-                this.clubs.push(club);
-            }
-            unfollowClub(club) {
-                this.clubs.splice(this.clubs.indexOf(club), 1);
-            }
-        }
-        return Persoon;
-    })
-    .factory('Club', function(Actor) {
-        class Club extends Actor {
-            constructor(name, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
-                super(name, { photo });
-                this.location = location;
-                this.streetname = streetname;
-            }
-        }
-        return Club;
-    })
-    .factory('Activity', function() {
-        class Activity {
-            constructor(name, { date, img, madeBy, when } = { img: "yoga1.jpg", madeBy: "" }) { //img is optioneel, date is verplicht
-                this.name = name;
-                this.madeBy = madeBy;
-                this.when = when;
-                this.photo = img;
-            }
-        }
-        return Activity;
-    })
-    .factory('Interest', function() {
-        class Interest {
-            constructor(name) {
-                this.name = name;
-            }
-        }
-        return Interest;
+    .constant('USER_ROLES', {
+        admin: 'admin_role',
+        public: 'public'
     })
     .factory('Community', function(Persoon, Interest, Club, Activity, CommunityService) {
 
@@ -116,7 +52,7 @@ angular.module('starter.services', ['ngResource'])
     })
     .factory('UserService', function(User, CommunityService) {})
 
-    .factory('PersoonRepo', function() {
+.factory('PersoonRepo', function() {
         var personen = [];
         return personen;
     })
@@ -164,92 +100,186 @@ angular.module('starter.services', ['ngResource'])
     })
 
 .factory('Chats', function() {
-    // Might use a resource here that returns a JSON array
+        // Might use a resource here that returns a JSON array
 
-    // Some fake testing data
-    var chats = [{
-        id: 0,
-        name: 'Club Yoga',
-        lastText: 'You have been invited to join an activity',
-        body: `
+        // Some fake testing data
+        var chats = [{
+            id: 0,
+            name: 'Club Yoga',
+            lastText: 'You have been invited to join an activity',
+            body: `
         Beste,
         Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
         Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
         Met vriendelijke groeten,`,
-        detailPic: 'img/adam.jpg',
-        face: 'img/activities/PIjsberenzwem.jpg'
-    }, {
-        id: 1,
-        name: 'Club Yoga',
-        lastText: 'Your club has a new activity',
-        face: 'img/clubs/PYoga.jpg',
-        body: `
+            detailPic: 'img/adam.jpg',
+            face: 'img/activities/PIjsberenzwem.jpg'
+        }, {
+            id: 1,
+            name: 'Club Yoga',
+            lastText: 'Your club has a new activity',
+            face: 'img/clubs/PYoga.jpg',
+            body: `
         Beste,
         Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
         Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
         Met vriendelijke groeten,`,
-        detailPic: 'img/max.png',
-    }, {
-        id: 2,
-        name: 'Adam Bradleyson - Club Yoga',
-        lastText: 'There is a message form your ambassador',
-        face: 'img/assets/sms_f.jpg',
-        body: `
+            detailPic: 'img/max.png',
+        }, {
+            id: 2,
+            name: 'Adam Bradleyson - Club Yoga',
+            lastText: 'There is a message form your ambassador',
+            face: 'img/assets/sms_f.jpg',
+            body: `
         Beste,
         Voortaan heeft uw lidmaadschap recht op gratis gebruik van de water automaten in onze faciliteiten.
         U hoeft hiervoor niets te doen, om water te verkrijgen hoeft u slechts uw lidkaart te schannen aan onze nieuwe automaten.
         Veel plezier,`,
-        detailPic: 'img/mike.png',
-    }, {
-        id: 3,
-        name: 'Perry Governor',
-        lastText: 'You have been invited to join an activity',
-        face: 'img/activities/yoga1.jpg',
-        body: `
+            detailPic: 'img/mike.png',
+        }, {
+            id: 3,
+            name: 'Perry Governor',
+            lastText: 'You have been invited to join an activity',
+            face: 'img/activities/yoga1.jpg',
+            body: `
         Beste,
         Elk jaar houden onze collegas bij de Deurnese Ijsberen een nieuwjaarsduik.
         Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
         Met vriendelijke groeten,`,
-        detailPic: 'img/perry.png',
-    }, {
-        id: 4,
-        name: 'Deurnese Ijsberen',
-        lastText: 'You have been invited to join an activity',
-        face: 'img/activities/PIjsberenzwem.jpg',
-        body: `
+            detailPic: 'img/perry.png',
+        }, {
+            id: 4,
+            name: 'Deurnese Ijsberen',
+            lastText: 'You have been invited to join an activity',
+            face: 'img/activities/PIjsberenzwem.jpg',
+            body: `
         Beste,
         Elk jaar houden wij een nieuwjaarsduik.
         Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
         Met vriendelijke groeten,`,
-        detailPic: 'img/mike.png',
-    }, {
-        id: 5,
-        name: 'Deurnese Ijsberen',
-        lastText: 'There is a message form your ambassador',
-        face: 'img/assets/sms_f.jpg',
-        body: `
+            detailPic: 'img/mike.png',
+        }, {
+            id: 5,
+            name: 'Deurnese Ijsberen',
+            lastText: 'There is a message form your ambassador',
+            face: 'img/assets/sms_f.jpg',
+            body: `
         Beste,
         Onze jaarlijkse nieuwjaarsduik komt er weer aan.
         Zoals u weet is dit een hoogtepunt voor onze organisatie.
         Graag zouden wij u ook uitnodigen op deze gezellige en gezonde activiteit
         Met vriendelijke groeten,`,
-        detailPic: 'img/perry.png',
-    }];
+            detailPic: 'img/perry.png',
+        }];
 
-    return {
-        all: function() {
-            return chats;
-        },
-        remove: function(chat) {
-            chats.splice(chats.indexOf(chat), 1);
-        },
-        get: function(chatId) {
-            for (var i = 0; i < chats.length; i++) {
-                if (chats[i].id === parseInt(chatId)) {
-                    return chats[i];
+        return {
+            all: function() {
+                return chats;
+            },
+            remove: function(chat) {
+                chats.splice(chats.indexOf(chat), 1);
+            },
+            get: function(chatId) {
+                for (var i = 0; i < chats.length; i++) {
+                    if (chats[i].id === parseInt(chatId)) {
+                        return chats[i];
+                    }
                 }
+                return null;
             }
-            return null;
+        };
+    })
+    .factory('AuthService', function($q, $http, USER_ROLES) {
+        var LOCAL_TOKEN_KEY = 'yourTokenKey';
+        var username = '';
+        var isAuthenticated = '';
+        var role = '';
+        var authToken;
+
+        function loadUserCredentials() {
+            var token = window.localStorage.getItem(LOCAL_TOKEN_KEY);
+            if (token) {
+                useCredentials(tokens);
+            }
+        };
+
+        function storeUserCredentials(token) {
+            window.localStorage.setItem(LOCAL_TOKEN_KEY, token);
+            useCredentials(token);
+        };
+
+        function useCredentials(token) {
+            username = token.split('.')[0];
+            isAuthenticated = true;
+            authToken = token;
+
+            if (username == 'admin') {
+                role = USER_ROLES.admin;
+            }
+
+            if (username == 'user') {
+                role = USER_ROLES.public;
+            }
+            $http.defaults.headers.common['X-Auth-Token'] = token;
         }
-    };
-});
+
+        function destroyUserCredentials() {
+            authToken = undefined;
+            username = '';
+            isAuthenticated = false;
+            $http.defaults.headers.common['X-Auth-Token'] = undefined;
+            window.localStorage.removeItem(LOCAL_TOKEN_KEY);
+        }
+
+        var login = function(name, pw) {
+            return $q(function(resolve, reject) {
+                if ((name == 'admin' && pw == '1') || (name == 'user' && pw == '1')) {
+                    storeUserCredentials(name + '.yourServerToken');
+                    resolve('Login success.')
+                } else {
+                    reject('Login Failed');
+                }
+            });
+        };
+
+        var logout = function() {
+            destroyUserCredentials();
+        }
+
+        var isAuthorized = function(authorizedRoles) {
+            if (!angular.isArray(authorizedRoles)) {
+                authorizedRoles = [authorizedRoles];
+            }
+            return (isAuthenticated && authorizedRoles.indexOf(role) !== -1);
+        }
+
+        return {
+            login: login,
+            logout: logout,
+            isAuthenticated: function() { return isAuthenticated; },
+            username: function() { return username; },
+            role: function() { return role; }
+        }
+    })
+
+.factory('AuthInterceptor', function($rootScope, $q, AUTH_EVENTS) {
+    return {
+        responseError: function(response) {
+            $rootScope.$broadcast({
+                401: AUTH_EVENTS.notAuthenticated,
+                403: AUTH_EVENTS.notAuthenticated
+            }[response.status], response);
+            return $q.reject(response);
+        }
+    }
+})
+
+.config(function($httpProvider) {
+    $httpProvider.interceptors.push('AuthInterceptor');
+})
+
+
+
+
+
+;
