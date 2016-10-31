@@ -94,7 +94,7 @@ angular.module('starter.services', ['ngResource'])
         me.addIntrest(new Interest("Yoga"));
         me.addIntrest(new Interest("Movies"));
         me.addIntrest(new Interest("Wine"));
-
+        /*
         var yogaClub = new Club("Club Yoga", { streetname: "Hopstraat 40", location: "Brussel", photo: "img/clubs/PYoga.jpg" });
         yogaClub.addIntrest(new Interest("Yoga"));
         //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
@@ -115,6 +115,7 @@ angular.module('starter.services', ['ngResource'])
 
         me.createActiv(
             new Activity("Run after work", { img: "img/activities/casualrun.jpg", when: new Date(2016, 4, 20, 17, 30) }));
+        */
         return me;
     })
 

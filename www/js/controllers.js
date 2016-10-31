@@ -37,7 +37,7 @@ angular.module('starter.controllers', [])
 
 .controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser) {
     $scope.me = Me;
-    $scope.time = "all";
+    $scope.time = "future";
 
     $scope.getActivities = function() {
         return $scope.me.activities;
