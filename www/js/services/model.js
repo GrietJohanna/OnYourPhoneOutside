@@ -3,8 +3,9 @@ angular.module('starter.services.model', [])
 
 .factory('Actor', function() {
     class Actor {
-        constructor(name, { photo }) {
+        constructor(name, id, { photo }) {
             this.name = name;
+            this.id = id;
             this.photo = photo;
             this.interests = [];
             this.activities = [];
@@ -28,8 +29,8 @@ angular.module('starter.services.model', [])
 
 .factory('Persoon', function(Actor) {
     class Persoon extends Actor {
-        constructor(name, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
-            super(name, { photo });
+        constructor(name,id, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
+            super(name,id, { photo });
             this.job = job;
             this.company = company;
             this.location = location;
@@ -47,8 +48,8 @@ angular.module('starter.services.model', [])
 
 .factory('Club', function(Actor) {
     class Club extends Actor {
-        constructor(name, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
-            super(name, { photo });
+        constructor(name,id, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
+            super(name,id, { photo });
             this.location = location;
             this.streetname = streetname;
         }

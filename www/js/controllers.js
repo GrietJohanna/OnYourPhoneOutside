@@ -26,7 +26,7 @@ angular.module('starter.controllers', [])
         var community = CommunityService.clubs.query({ "limit": 500 }, function() {
             community.forEach(function(element) {
                 var fom = "https://fom.moov-it.eu";
-                this.push(new Club(element.name, { photo: fom + "" + element.picture }));
+                this.push(new Club(element.name, element.id, { photo: fom + "" + element.picture }));
             }, $scope.clubs);
         });
     })
@@ -81,31 +81,37 @@ angular.module('starter.controllers', [])
     $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService) {
-    $scope.data = {};
+.controller('ClubDetailCtrl', function($scope, $stateParams, Club, CommunityService) {
+        var fom = "https://fom.moov-it.eu";
+        var club = CommunityService.users.get({ id: $stateParams.clubId }, function() {
+            $scope.club = new Club(club.name, club.id, { photo: fom + "" + club.picture })
+        })
+    })
+    .controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService) {
+        $scope.data = {};
 
-    if (AuthService.isAuthenticated()) {
-        $state.go('tab.dash', {}, { reload: true });
-    }
-
-    $scope.login = function(data) {
-        AuthService.login(data.username, data.password).then(function(authenticated) {
+        if (AuthService.isAuthenticated()) {
             $state.go('tab.dash', {}, { reload: true });
-            $scope.setCurrentUsername(data.username);
-            CommunityService.setTenant(data.tenant);
+        }
 
-        }, function(err) {
-            var alertPopup = $ionicPopup.alert({
-                title: 'Login Failed',
-                template: 'Please check your credentials.'
-            })
-        });
-    }
+        $scope.login = function(data) {
+            AuthService.login(data.username, data.password).then(function(authenticated) {
+                $state.go('tab.dash', {}, { reload: true });
+                $scope.setCurrentUsername(data.username);
+                CommunityService.setTenant(data.tenant);
 
-    $scope.next = function() {
+            }, function(err) {
+                var alertPopup = $ionicPopup.alert({
+                    title: 'Login Failed',
+                    template: 'Please check your credentials.'
+                })
+            });
+        }
 
-    };
-})
+        $scope.next = function() {
+
+        };
+    })
 
 .controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService) {
     $scope.myProfile = Me;
@@ -127,7 +133,10 @@ angular.module('starter.controllers', [])
     var fom = "https://fom.moov-it.eu";
     var user = CommunityService.users.get({ id: 31 }, function() {
         $scope.myProfile.name = user.name;
-        $scope.myProfile.photo = fom + "" + user.picture;
+        if (user.picture !== null) {
+            $scope.myProfile.photo = fom + "" + user.picture;
+        }
+
     });
 
     $scope.filterTime = function(value, index, array) {

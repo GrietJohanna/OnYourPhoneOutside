@@ -25,94 +25,85 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
 
 .config(function($stateProvider, $urlRouterProvider, $ionicConfigProvider) {
 
-        $ionicConfigProvider.tabs.position('top');
+    $ionicConfigProvider.tabs.position('top');
 
-        // Ionic uses AngularUI Router which uses the concept of states
-        // Learn more here: https://github.com/angular-ui/ui-router
-        // Set up the various states which the app can be in.
-        // Each state's controller can be found in controllers.js
-        $stateProvider
-        // .state('login', {
-        //     url: '/login',
-        //     abstract: true,
-        //     templateUrl: 'templates/login.html'
-        // })
-        // .state('login.tenant', {
-        //     url: '/tenant',
-        //     views: {
-        //         'login-tenant': {
-        //             templateUrl: 'templates/login-tenant.html',
-        //             controller: 'LoginTenantCtrl'
-        //         }
-        //     }
-        // })
-        // .state('login.auth', {
-        //     url: '/auth',
-        //     view: {
-        //         'login-auth': {
-        //             templateUrl: 'templates/login-auth.html',
-        //             controller: 'LoginAuthCtrl'
-        //         }
-        //     }	
-            .state('login', {
-                url: '/login',
-                templateUrl: 'templates/login.html',
-                controller: 'LoginCtrl'
-            })
-            // setup an abstract state for the tabs directive
-            .state('tab', {
-                url: '/tab',
-                abstract: true,
-                templateUrl: 'templates/tabs.html'
-            })
-            // Each tab has its own nav history stack
-            .state('tab.dash', {
-                url: '/dash',
-                views: {
-                    'tab-dash': {
-                        templateUrl: 'templates/tab-dash.html',
-                        controller: 'DashCtrl'
-                    }
+    // Ionic uses AngularUI Router which uses the concept of states
+    // Learn more here: https://github.com/angular-ui/ui-router
+    // Set up the various states which the app can be in.
+    // Each state's controller can be found in controllers.js
+    $stateProvider
+    // .state('login', {
+    //     url: '/login',
+    //     abstract: true,
+    //     templateUrl: 'templates/login.html'
+    // })
+    // .state('login.tenant', {
+    //     url: '/tenant',
+    //     views: {
+    //         'login-tenant': {
+    //             templateUrl: 'templates/login-tenant.html',
+    //             controller: 'LoginTenantCtrl'
+    //         }
+    //     }
+    // })
+    // .state('login.auth', {
+    //     url: '/auth',
+    //     view: {
+    //         'login-auth': {
+    //             templateUrl: 'templates/login-auth.html',
+    //             controller: 'LoginAuthCtrl'
+    //         }
+    //     }	
+        .state('login', {
+            url: '/login',
+            templateUrl: 'templates/login.html',
+            controller: 'LoginCtrl'
+        })
+        // setup an abstract state for the tabs directive
+        .state('tab', {
+            url: '/tab',
+            abstract: true,
+            templateUrl: 'templates/tabs.html'
+        })
+        // Each tab has its own nav history stack
+        .state('tab.dash', {
+            url: '/dash',
+            views: {
+                'tab-dash': {
+                    templateUrl: 'templates/tab-dash.html',
+                    controller: 'DashCtrl'
                 }
-            })
-            .state('tab.chats', {
-                url: '/chats',
-                views: {
-                    'tab-chats': {
-                        templateUrl: 'templates/tab-chats.html',
-                        controller: 'ChatsCtrl'
-                    }
+            }
+        })
+        .state('tab.chats', {
+            url: '/chats',
+            views: {
+                'tab-chats': {
+                    templateUrl: 'templates/tab-chats.html',
+                    controller: 'ChatsCtrl'
                 }
-            })
-            .state('tab.activ', {
-                url: '/activ',
-                views: {
-                    'tab-activ': {
-                        templateUrl: 'templates/tab-activ.html',
-                        controller: 'ActivCtrl'
-                    }
+            }
+        })
+        .state('tab.activ', {
+            url: '/activ',
+            views: {
+                'tab-activ': {
+                    templateUrl: 'templates/tab-activ.html',
+                    controller: 'ActivCtrl'
                 }
-            })
-            .state('tab.chat-detail', {
-                url: '/chats/:chatId',
-                views: {
-                    'tab-chats': {
-                        templateUrl: 'templates/chat-detail.html',
-                        controller: 'ChatDetailCtrl'
-                    }
+            }
+        })
+        .state('tab.challenges', {
+            url: '/challenges',
+            views: {
+                'tab-challenges': {
+                    templateUrl: 'templates/tab-challenges.html',
+                    controller: 'ChallengesCtrl'
                 }
-            })
-            .state('tab.challenges', {
-                url: '/challenges',
-                views: {
-                    'tab-challenges': {
-                        templateUrl: 'templates/tab-challenges.html',
-                        controller: 'ChallengesCtrl'
-                    }
-                }
-            })
+            }
+        })
 
-        .state('tab.account', {
+    .state('tab.account', {
             url: '/account',
             views: {
                 'tab-account': {
@@ -120,25 +111,70 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
                     controller: 'AccountCtrl'
                 }
             }
+        })
+        .state('tab.activity-detail', {
+            url: '/chats/:chatId',
+            views: {
+                'tab-chats': {
+                    templateUrl: 'templates/details/chat-detail.html',
+                    controller: 'ChatDetailCtrl'
+                }
+            }
+        })
+        .state('tab.ad-detail', {
+            url: '/chats/:chatId',
+            views: {
+                'tab-chats': {
+                    templateUrl: 'templates/details/chat-detail.html',
+                    controller: 'ChatDetailCtrl'
+                }
+            }
+        })
+        .state('tab.chat-detail', {
+            url: '/chats/:chatId',
+            views: {
+                'tab-chats': {
+                    templateUrl: 'templates/details/chat-detail.html',
+                    controller: 'ChatDetailCtrl'
+                }
+            }
+        })
+        .state('tab.club-detail', {
+            url: '/clubs/:clubId',
+            views: {
+                'tab-dash': {
+                    templateUrl: 'templates/details/club-detail.html',
+                    controller: 'ClubDetailCtrl'
+                }
+            }
+        })
+        .state('tab.supplier-detail', {
+            url: '/chats/:chatId',
+            views: {
+                'tab-chats': {
+                    templateUrl: 'templates/details/chat-detail.html',
+                    controller: 'ChatDetailCtrl'
+                }
+            }
         });
 
-        // if none of the above states are matched, use this as the fallback
-        $urlRouterProvider.otherwise('/login');
+    // if none of the above states are matched, use this as the fallback
+    $urlRouterProvider.otherwise('/login');
 
-    });
-    // .run(['$rootScope', '$location', '$cookieStore', '$http',
-    //     function($rootScope, $location, $cookieStore, $http) {
-    //         // keep user logged in after page refresh
-    //         $rootScope.globals = $cookieStore.get('globals') || {};
-    //         if ($rootScope.globals.currentUser) {
-    //             $http.defaults.headers.common['Authorization'] = 'Basic ' + $rootScope.globals.currentUser.authdata; // jshint ignore:line
-    //         }
+});
+// .run(['$rootScope', '$location', '$cookieStore', '$http',
+//     function($rootScope, $location, $cookieStore, $http) {
+//         // keep user logged in after page refresh
+//         $rootScope.globals = $cookieStore.get('globals') || {};
+//         if ($rootScope.globals.currentUser) {
+//             $http.defaults.headers.common['Authorization'] = 'Basic ' + $rootScope.globals.currentUser.authdata; // jshint ignore:line
+//         }
 
-    //         $rootScope.$on('$locationChangeStart', function(event, next, current) {
-    //             // redirect to login page if not logged in
-    //             if ($location.path() !== '/login' && !$rootScope.globals.currentUser) {
-    //                 $location.path('/login');
-    //             }
-    //         });
-    //     }
-    // ]);
+//         $rootScope.$on('$locationChangeStart', function(event, next, current) {
+//             // redirect to login page if not logged in
+//             if ($location.path() !== '/login' && !$rootScope.globals.currentUser) {
+//                 $location.path('/login');
+//             }
+//         });
+//     }
+// ]);
