@@ -219,7 +219,7 @@ angular.module('starter.services', ['ngResource'])
         function loadUserCredentials() {
             var token = window.localStorage.getItem(LOCAL_TOKEN_KEY);
             if (token) {
-                useCredentials(tokens);
+                useCredentials(token);
             }
         };
 
@@ -297,7 +297,9 @@ angular.module('starter.services', ['ngResource'])
         return {
             login: login,
             logout: logout,
-            isAuthenticated: function() { return isAuthenticated; },
+            isAuthenticated: function() { 
+                loadUserCredentials();
+                return isAuthenticated; },
             username: function() { return username; },
             role: function() { return role; }
         }

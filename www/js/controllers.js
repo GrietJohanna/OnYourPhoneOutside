@@ -84,6 +84,10 @@ angular.module('starter.controllers', [])
 .controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService) {
     $scope.data = {};
 
+    if (AuthService.isAuthenticated()) {
+        $state.go('tab.dash', {}, { reload: true });
+    }
+
     $scope.login = function(data) {
         AuthService.login(data.username, data.password).then(function(authenticated) {
             $state.go('tab.dash', {}, { reload: true });
