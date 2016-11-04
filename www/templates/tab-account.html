@@ -54,7 +54,7 @@
         </div>
         <ion-list id="activities">
             <!-- my clubs -->
-            <ion-item ng-repeat="club in myProfile.clubs" rotate-picture="/tab/chats" ng-click="animate()" class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+            <ion-item ng-repeat="club in OwnedClubs" rotate-picture="/tab/clubs/{{club.id}}" ng-click="animate()"  class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
                 <img ng-src="{{club.photo}}" ng-class="anim" />
                 <h2>{{club.name}}</h2>
                 <p>{{club.streetname}}, {{club.location}}</p>

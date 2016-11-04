@@ -56,10 +56,10 @@ angular.module('starter.services', ['ngResource'])
         clubs: $resource(django_host.url + "/api/club/:id", {}, {}),
         users: $resource(django_host.url + "/api/user/:id", {}, {}),
         me: {
-            meta: $resource(django_host.url + "/api/me/", {}, {}),
+            meta: $resource(django_host.url + "/api/me/meta", {}, {}),
             created: {
-                activities: $resource(django_host.url + "/api/me/myactivity/", {}, {}),
-                clubs: $resource(django_host.url + "/api/me/myclub/", {}, {}),
+                activities: $resource(django_host.url + "/api/me/myactivies/", {}, {}), //faulty fix me
+                clubs: $resource(django_host.url + "/api/me/myclubs/", {}, {}),
             },
             activities: $resource(django_host.url + "/api/me/activity/", {}, {}),
             club: $resource(django_host.url + "/api/me/club/", {}, {}),

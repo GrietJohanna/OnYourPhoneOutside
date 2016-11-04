@@ -10,6 +10,7 @@ angular.module('starter.directives', [])
           $timeout(function() {
             scope.anim="";
             $location.path(attrs.rotatePicture);
+            //$state$state.go('login');
           }, 1000); //corresponds with css anim time
 
         };

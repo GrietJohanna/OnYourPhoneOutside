@@ -115,7 +115,7 @@ angular.module('starter.controllers', [])
     };
 })
 
-.controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host, Persoon) {
+.controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host, Persoon, Club, Activity) {
     $scope.myProfile = Me;
     $scope.OwnedClubs = [];
     //filter for activities, non-shared across views
@@ -125,7 +125,8 @@ angular.module('starter.controllers', [])
     $scope.unfollow = function(club) {
         Me.unfollowClub(club);
     };
-    var user = CommunityService.me.meta.get({}, function() {
+    var userArray = CommunityService.me.meta.query({ "limit": 1 }, function() {
+        var user = userArray[0];
         $scope.myProfile.name = user.first_name + " " + user.last_name;
         $scope.myProfile.job = user.department;
         $scope.myProfile.id = user.id;
@@ -139,15 +140,15 @@ angular.module('starter.controllers', [])
         var activities = CommunityService.me.created.activities.query({ "limit": 500 }, function() {
             activities.forEach(function(element) {
                 this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-            }, $scope.me)
-            Me = $scope.me;
+            }, $scope.myProfile)
+            Me = $scope.myProfile;
         });
 
         var activities = CommunityService.me.activities.query({ "limit": 500 }, function() {
             activities.forEach(function(element) {
                 this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-            }, $scope.me)
-            Me = $scope.me;
+            }, $scope.myProfile.activities)
+            Me = $scope.myProfile;
         });
 
         var activities = CommunityService.me.created.clubs.query({ "limit": 500 }, function() {
