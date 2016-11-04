@@ -80,7 +80,7 @@ angular.module('starter.controllers', [])
 })
 
 .controller('ClubDetailCtrl', function($scope, $stateParams, Club, CommunityService, django_host) {
-    var club = CommunityService.users.get({ id: $stateParams.clubId }, function() {
+    var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
         $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
     })
 })
@@ -110,7 +110,7 @@ angular.module('starter.controllers', [])
     };
 })
 
-.controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host) {
+.controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host, Persoon) {
     $scope.myProfile = Me;
     //filter for activities, non-shared across views
     $scope.isMine = function(value, index, array) {
@@ -119,13 +119,21 @@ angular.module('starter.controllers', [])
     $scope.unfollow = function(club) {
         Me.unfollowClub(club);
     };
-    var user = CommunityService.users.get({ id: 31 }, function() {
-        $scope.myProfile.name = user.name;
-        if (user.picture !== null) {
-            $scope.myProfile.photo = django_host.url + "" + user.picture;
-        }
+    // var user = CommunityService.users.get({ id: 31 }, function() {
+    //     $scope.myProfile.name = user.name;
+    //     if (user.picture !== null) {
+    //         $scope.myProfile.photo = django_host.url + "" + user.picture;
+    //     }
 
-    });
+    // });
+    CommunityService.me().then(
+        function(response){
+
+            $scope.myProfile.name = new Persoon()
+                //name,id, { job, company, location, photo }
+        },
+        function(){}
+    );
 
     $scope.filterTime = function(value, index, array) {
         console.log($scope.time);

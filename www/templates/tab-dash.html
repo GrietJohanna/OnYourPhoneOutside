@@ -2,9 +2,10 @@
     <ion-content class="padding">
         <ion-list id="clubs">
             <ion-item ng-repeat="club in clubs" class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/tab/clubs/{{club.id}}">
-                <img ng-src=" {{club.photo}} " ng-class="anim " />
+                <img ng-src=" {{club.photo}}" ng-class="anim " />
                 <h2>{{club.name}}</h2>
-                <p>{{club.streetname}}, {{club.location}}</p>
+                <!--<p>{{club.streetname}}, {{club.location}}</p>-->
+                <!--<p>{{club.numbers}}<span ng-show="!!club.numbers"> Members</span></p>-->
                 <span class="tags " ng-repeat="tag in club.interests ">#{{tag.name}} </span>
 
                 <ion-option-button class="button-assertive " ng-click="remove(act) ">

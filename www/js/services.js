@@ -49,26 +49,21 @@ angular.module('starter.services', ['ngResource'])
 
 })
 
-.factory('CommunityService', function($resource, django_host) {
+.factory('CommunityService', function($resource, django_host,$http) {
 
-    var login = function(username, pass) {
-        var authdata = Base64.encode(name + ':' + pw);
-        var req = {
-            method: 'GET',
-            url: "https://" + django_host.url + '/api/',
-            headers: { 'Authorization': 'Basic ' + authdata }
-        };
+    var me = function() {
+    var req = {
+        method: 'GET',
+        url: "https://" + django_host.url + '/api/me' 
+    };
         return $http(req);
     }
-
-
 
     return {
         activities: $resource(django_host.url + "/api/activity/:id", {}, {}),
         clubs: $resource(django_host.url + "/api/club/:id", {}, {}),
         users: $resource(django_host.url + "/api/user/:id", {}, {}),
-        login: login,
-
+        me:me
     }
 })
 
