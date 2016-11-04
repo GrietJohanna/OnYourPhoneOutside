@@ -54,7 +54,7 @@
         </div>
         <ion-list id="activities">
             <!-- my clubs -->
-            <ion-item ng-repeat="club in OwnedClubs" rotate-picture="/tab/clubs/{{club.id}}" ng-click="animate()"  class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+            <ion-item ng-repeat="club in OwnedClubs" rotate-picture="/tab/clubs/{{club.id}}" ng-click="animate()" class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
                 <img ng-src="{{club.photo}}" ng-class="anim" />
                 <h2>{{club.name}}</h2>
                 <p>{{club.streetname}}, {{club.location}}</p>
@@ -68,7 +68,7 @@
 
 
             <!-- homemade activities -->
-            <ion-item ng-repeat="act in myProfile.activities | filter :isMine" class="item-remove-animate item-thumbnail-left" type="item-text-wrap" ng-href="#/tab/chats" ng-animate>
+            <ion-item ng-repeat="act in myProfile.activities | filter :isMine" class="item-remove-animate item-thumbnail-left" type="item-text-wrap" ng-href="#/tab/activ/{{act.id}}" ng-animate>
                 <img ng-src="{{act.photo}}" />
                 <h3>{{act.when | date : 'd MMM - ha' }}</h3>
                 <h2>{{act.name}}</h2>

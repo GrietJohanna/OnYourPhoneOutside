@@ -137,22 +137,22 @@ angular.module('starter.controllers', [])
     });
 
     function getMyStuff(id) {
-        var activities = CommunityService.me.created.activities.query({ "limit": 500 }, function() {
-            activities.forEach(function(element) {
-                this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+        var createdActivities = CommunityService.me.created.activities.query({ "limit": 500 }, function() {
+            createdActivities.forEach(function(element) {
+                this.createActiv(new Activity(element.name, element.id, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
             }, $scope.myProfile)
             Me = $scope.myProfile;
         });
 
         var activities = CommunityService.me.activities.query({ "limit": 500 }, function() {
             activities.forEach(function(element) {
-                this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-            }, $scope.myProfile.activities)
+                this.addActiv(new Activity(element.name, element.id, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+            }, $scope.myProfile)
             Me = $scope.myProfile;
         });
 
-        var activities = CommunityService.me.created.clubs.query({ "limit": 500 }, function() {
-            activities.forEach(function(element) {
+        var createdClubs = CommunityService.me.created.clubs.query({ "limit": 500 }, function() {
+            createdClubs.forEach(function(element) {
                 this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
             }, $scope.OwnedClubs)
         });
