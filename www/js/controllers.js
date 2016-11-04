@@ -112,6 +112,7 @@ angular.module('starter.controllers', [])
 
 .controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host, Persoon) {
     $scope.myProfile = Me;
+    $scope.OwnedClubs = [];
     //filter for activities, non-shared across views
     $scope.isMine = function(value, index, array) {
         return value.madeBy === Me;
@@ -119,15 +120,37 @@ angular.module('starter.controllers', [])
     $scope.unfollow = function(club) {
         Me.unfollowClub(club);
     };
-    var user = CommunityService.me.get({}, function() {
+    var user = CommunityService.me.meta.get({}, function() {
         $scope.myProfile.name = user.first_name + " " + user.last_name;
         $scope.myProfile.job = user.department;
         $scope.myProfile.id = user.id;
         if (user.picture !== null) {
             $scope.myProfile.photo = django_host.url + "" + user.picture;
         }
-
+        getMyStuff(user.id);
     });
+    function getMyStuff(id){
+        var activities = CommunityService.me.created.activities.query({ "limit": 500 }, function() {
+        activities.forEach(function(element) {
+            this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+        }, $scope.me)
+        Me = $scope.me;
+    });
+
+        var activities = CommunityService.me.activities.query({ "limit": 500 }, function() {
+        activities.forEach(function(element) {
+            this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+        }, $scope.me)
+        Me = $scope.me;
+    });
+
+        var activities = CommunityService.me.created.clubs.query({ "limit": 500 }, function() {
+        activities.forEach(function(element) {
+            this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+        }, $scope.OwnedClubs)
+    });
+
+    }
     // CommunityService.me().then(
     //     function(response){
 
