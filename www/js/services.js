@@ -1,123 +1,146 @@
 //ES2015 Below, don't freak out
 angular.module('starter.services', ['ngResource'])
-    .constant('AUTH_EVENTS', {
-        notAuthenticated: 'auth-not-authenticated',
-        notAuthorized: 'auth-not-authorized'
-    })
-    .constant('USER_ROLES', {
-        admin: 'admin_role',
-        public: 'public'
-    })
-    .factory('Community', function(Persoon, Interest, Club, Activity, CommunityService) {
+.constant('AUTH_EVENTS', {
+    notAuthenticated: 'auth-not-authenticated',
+    notAuthorized: 'auth-not-authorized'
+})
 
+.constant('USER_ROLES', {
+    admin: 'admin_role',
+    public: 'public'
+})
 
-        var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
-        //$scope.savedLoadouts= planetsails.loadout.query({"limit":500});
-        var activities = CommunityService.activities.query({ "limit": 500 }, function() {
-            activities.forEach(function(element) {
-                var fom = "https://fom.moov-it.eu";
-                this.addActiv(new Activity(element.name, { img: fom + "" + element.picture, when: new Date(element.start_date) }));
-            }, me)
-        });
-        return me;
+.factory('django_host',function(){
+    var TENNANT = 'community';
 
-    })
-    .factory('CommunityService', function($resource) {
-        var host = "https://fom.moov-it.eu/api";
-        var setTenant = function(subdomain) {
-            // if input is alphabetical word
-            if (subdomain.match(/\w+/)) {
-                host = "https://" + subdomain + ".moov-it.eu/api";
-            }
+    var url = window.localStorage.getItem(TENNANT);
+    if(!url){
+        url = 'https://fom.moov-it.eu';
+    }
+
+    var setTenant = function(subdomain) {
+        // if input is alphabetical word
+        if(!subdomain || subdomain.length ===0){
+            return;
         }
-
-        var login = function(username, pass) {
-            var authdata = Base64.encode(name + ':' + pw);
-            var req = {
-                method: 'GET',
-                url: "https://" + host + '/api/',
-                headers: { 'Authorization': 'Basic ' + authdata }
-            };
-            return $http(req);
+        if (subdomain.match(/\w+/)) {
+            var host = "https://" + subdomain + ".moov-it.eu";
+            //check if exists
+            window.localStorage.setItem(TENNANT, host);
         }
+    }
+    return {
+        url : url,
+        setTenant : setTenant
+    }
+})
 
-        return {
-            activities: $resource(host + "/activity/:id", {}, {}),
-            clubs: $resource(host + "/club/:id", {}, {}),
-            users: $resource(host + "/user/:id", {}, {}),
-            login: login,
-            setTenant: setTenant,
+.factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, django_host) {
 
-        }
-    })
-    .factory('ActivityService', function(Activity, CommunityService) {
-        var activities = [];
-        var community = CommunityService.activities.query({ "limit": 500 }, function() {
-            community.forEach(function(element) {
-                var fom = "https://fom.moov-it.eu";
-                this.push(new Activity(element.name, { img: fom + "" + element.picture, when: new Date(element.start_date) }));
-            }, activities)
-        });
-        return activities;
-    })
-    .factory('ClubService', function(Club, CommunityService) {
-        var clubs = [];
-        var community = CommunityService.activities.query({ "limit": 500 }, function() {
-            community.forEach(function(element) {
-                var fom = "https://fom.moov-it.eu";
-                this.push(new Club(element.name, { photo: element.picture }));
-            }, clubs)
-        });
-        return clubs;
-    })
+
+    var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
+    //$scope.savedLoadouts= planetsails.loadout.query({"limit":500});
+    var activities = CommunityService.activities.query({ "limit": 500 }, function() {
+        activities.forEach(function(element) {
+            this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+        }, me)
+    });
+    return me;
+
+})
+
+.factory('CommunityService', function($resource, django_host) {
+
+    var login = function(username, pass) {
+        var authdata = Base64.encode(name + ':' + pw);
+        var req = {
+            method: 'GET',
+            url: "https://" + django_host.url + '/api/',
+            headers: { 'Authorization': 'Basic ' + authdata }
+        };
+        return $http(req);
+    }
+
+
+
+    return {
+        activities: $resource(django_host.url + "/api/activity/:id", {}, {}),
+        clubs: $resource(django_host.url + "/api/club/:id", {}, {}),
+        users: $resource(django_host.url + "/api/user/:id", {}, {}),
+        login: login,
+
+    }
+})
+
+.factory('ActivityService', function(Activity, CommunityService, django_host) {
+    var activities = [];
+    var community = CommunityService.activities.query({ "limit": 500 }, function() {
+        community.forEach(function(element) {
+            this.push(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+        }, activities)
+    });
+    return activities;
+})
+
+.factory('ClubService', function(Club, CommunityService) {
+    var clubs = [];
+    var community = CommunityService.activities.query({ "limit": 500 }, function() {
+        community.forEach(function(element) {
+            this.push(new Club(element.name, { photo: element.picture }));
+        }, clubs)
+    });
+    return clubs;
+})
 
 .factory('PersoonRepo', function() {
         var personen = [];
         return personen;
-    })
-    .factory('AppUser', function(Persoon, Interest, Club, Activity) {
-        var usr = new Persoon("Notl Oggedin", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
+})
 
-        return {
-            user: usr
-        }
-    })
-    .factory('Me', function(Persoon, Interest, Club, Activity) {
-        //this holds our global profile info
-        //its a singleton, usually obtained from our backend
-        var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
-        //me.changeMeta({job:"Sales"});
+.factory('AppUser', function(Persoon, Interest, Club, Activity) {
+    var usr = new Persoon("Notl Oggedin", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
 
-        me.addIntrest(new Interest("Bowling"));
-        me.addIntrest(new Interest("Batminton"));
-        me.addIntrest(new Interest("Swimming"));
-        me.addIntrest(new Interest("Yoga"));
-        me.addIntrest(new Interest("Movies"));
-        me.addIntrest(new Interest("Wine"));
-        /*
-        var yogaClub = new Club("Club Yoga", { streetname: "Hopstraat 40", location: "Brussel", photo: "img/clubs/PYoga.jpg" });
-        yogaClub.addIntrest(new Interest("Yoga"));
-        //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
-        yogaClub.createActiv(new Activity("Yoga Weekend", { img: "img/activities/yoga1.jpg", when: new Date(2016, 4, 30, 10) })); //30 may
-        me.addActiv(yogaClub.activities[0]);
-        //kan ook zo
-        var oeveryoga = new Activity("Oever Yoga", { img: "img/activities/oever.jpg", when: new Date(2016, 4, 15, 14) });
-        yogaClub.createActiv(oeveryoga);
-        me.addActiv(oeveryoga);
+    return {
+        user: usr
+    }
+})
 
-        var Dijsberen = new Club("Deurnese Ijsberen", { photo: "img/activities/PIjsberenzwem.jpg", streetname: "Unitaslaan", location: "Antwerpen" });
-        Dijsberen.addIntrest(new Interest("Swimming"));
-        var ijsberenzwem = new Activity("Ijsberenzwem", { img: "img/activities/PIjsberenzwem.jpg", when: new Date(2016, 2, 13, 20) });
-        Dijsberen.createActiv(ijsberenzwem);
-        me.addActiv(ijsberenzwem);
-        me.followClub(yogaClub);
-        me.followClub(Dijsberen);
+.factory('Me', function(Persoon, Interest, Club, Activity) {
+    //this holds our global profile info
+    //its a singleton, usually obtained from our backend
+    var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
+    //me.changeMeta({job:"Sales"});
 
-        me.createActiv(
-            new Activity("Run after work", { img: "img/activities/casualrun.jpg", when: new Date(2016, 4, 20, 17, 30) }));
-        */
-        return me;
-    })
+    me.addIntrest(new Interest("Bowling"));
+    me.addIntrest(new Interest("Batminton"));
+    me.addIntrest(new Interest("Swimming"));
+    me.addIntrest(new Interest("Yoga"));
+    me.addIntrest(new Interest("Movies"));
+    me.addIntrest(new Interest("Wine"));
+    /*
+    var yogaClub = new Club("Club Yoga", { streetname: "Hopstraat 40", location: "Brussel", photo: "img/clubs/PYoga.jpg" });
+    yogaClub.addIntrest(new Interest("Yoga"));
+    //yogaclub maakt een activiteit die de gebruiker kan vinden en toevoegen
+    yogaClub.createActiv(new Activity("Yoga Weekend", { img: "img/activities/yoga1.jpg", when: new Date(2016, 4, 30, 10) })); //30 may
+    me.addActiv(yogaClub.activities[0]);
+    //kan ook zo
+    var oeveryoga = new Activity("Oever Yoga", { img: "img/activities/oever.jpg", when: new Date(2016, 4, 15, 14) });
+    yogaClub.createActiv(oeveryoga);
+    me.addActiv(oeveryoga);
+
+    var Dijsberen = new Club("Deurnese Ijsberen", { photo: "img/activities/PIjsberenzwem.jpg", streetname: "Unitaslaan", location: "Antwerpen" });
+    Dijsberen.addIntrest(new Interest("Swimming"));
+    var ijsberenzwem = new Activity("Ijsberenzwem", { img: "img/activities/PIjsberenzwem.jpg", when: new Date(2016, 2, 13, 20) });
+    Dijsberen.createActiv(ijsberenzwem);
+    me.addActiv(ijsberenzwem);
+    me.followClub(yogaClub);
+    me.followClub(Dijsberen);
+
+    me.createActiv(
+        new Activity("Run after work", { img: "img/activities/casualrun.jpg", when: new Date(2016, 4, 20, 17, 30) }));
+    */
+    return me;
+})
 
 .factory('Chats', function() {
         // Might use a resource here that returns a JSON array
@@ -208,102 +231,102 @@ angular.module('starter.services', ['ngResource'])
                 return null;
             }
         };
-    })
-    .factory('AuthService', function($q, $http, USER_ROLES, Base64) {
-        var LOCAL_TOKEN_KEY = 'yourTokenKey';
-        var username = '';
-        var isAuthenticated = '';
-        var role = '';
-        var authToken;
+})
 
-        function loadUserCredentials() {
-            var token = window.localStorage.getItem(LOCAL_TOKEN_KEY);
-            if (token) {
-                useCredentials(token);
-            }
-        };
+.factory('AuthService', function($q, $http, USER_ROLES, Base64, django_host) {
+    var LOCAL_TOKEN_KEY = 'yourTokenKey';
+    var username = '';
+    var isAuthenticated = '';
+    var role = '';
+    var authToken;
 
-        function storeUserCredentials(token) {
-            window.localStorage.setItem(LOCAL_TOKEN_KEY, token);
+    function loadUserCredentials() {
+        var token = window.localStorage.getItem(LOCAL_TOKEN_KEY);
+        if (token) {
             useCredentials(token);
-        };
+        }
+    };
 
-        function useCredentials(token) {
-            username = token.split('.')[0];
-            isAuthenticated = true;
-            authToken = token;
+    function storeUserCredentials(token) {
+        window.localStorage.setItem(LOCAL_TOKEN_KEY, token);
+        useCredentials(token);
+    };
 
-            if (username == 'admin') {
-                role = USER_ROLES.admin;
-            }
+    function useCredentials(token) {
+        username = token.split('.')[0];
+        isAuthenticated = true;
+        authToken = token;
 
-            if (username == 'user') {
-                role = USER_ROLES.public;
-            }
-            // $http.defaults.headers.common['X-Auth-Token'] = token;
-            $http.defaults.headers.common['Authorization'] = 'Basic ' + token;
-            console.log(token);
+        if (username == 'admin') {
+            role = USER_ROLES.admin;
         }
 
-        function destroyUserCredentials() {
-            authToken = undefined;
-            username = '';
-            isAuthenticated = false;
-            //$http.defaults.headers.common['X-Auth-Token'] = undefined;
-            $http.defaults.headers.common['Authorization'] = undefined;
-            window.localStorage.removeItem(LOCAL_TOKEN_KEY);
+        if (username == 'user') {
+            role = USER_ROLES.public;
         }
+        // $http.defaults.headers.common['X-Auth-Token'] = token;
+        $http.defaults.headers.common['Authorization'] = 'Basic ' + token;
+        console.log(token);
+    }
 
-        var login = function(name, pw) {
-            return $q(function(resolve, reject) {
-                //real code
-                var authdata = Base64.encode(name + ':' + pw);
-                var req = {
-                    method: 'GET',
-                    url: 'https://fom.moov-it.eu/api/',
-                    headers: { 'Authorization': 'Basic ' + authdata }
-                };
+    function destroyUserCredentials() {
+        authToken = undefined;
+        username = '';
+        isAuthenticated = false;
+        //$http.defaults.headers.common['X-Auth-Token'] = undefined;
+        $http.defaults.headers.common['Authorization'] = undefined;
+        window.localStorage.removeItem(LOCAL_TOKEN_KEY);
+    }
 
-                $http(req)
-                    .then(function successCallback(response) {
-                        storeUserCredentials(authdata);
-                        resolve('Login success.')
-                    }, function errorCallback(response) {
-                        reject('Login Failed');
-                    });
+    var login = function(name, pw) {
+        return $q(function(resolve, reject) {
+            var authdata = Base64.encode(name + ':' + pw);
+            var req = {
+                method: 'GET',
+                url: django_host.url + '/api/',
+                headers: { 'Authorization': 'Basic ' + authdata }
+            };
 
-                // $http.defaults.headers.common['Authorization'] = 'Basic ' + authdata;
+            $http(req)
+                .then(function successCallback(response) {
+                    storeUserCredentials(authdata);
+                    resolve('Login success.')
+                }, function errorCallback(response) {
+                    reject('Login Failed');
+                });
 
-                // if ((name == 'admin' && pw == '1') || (name == 'user' && pw == '1')) {
-                //     storeUserCredentials(name + '.yourServerToken');
-                //     resolve('Login success.')
-                // } else {
-                //     reject('Login Failed');
-                // }
-            });
-        };
+            // $http.defaults.headers.common['Authorization'] = 'Basic ' + authdata;
 
-        var logout = function() {
-            destroyUserCredentials();
+            // if ((name == 'admin' && pw == '1') || (name == 'user' && pw == '1')) {
+            //     storeUserCredentials(name + '.yourServerToken');
+            //     resolve('Login success.')
+            // } else {
+            //     reject('Login Failed');
+            // }
+        });
+    };
+
+    var logout = function() {
+        destroyUserCredentials();
+    }
+
+    var isAuthorized = function(authorizedRoles) {
+        if (!angular.isArray(authorizedRoles)) {
+            authorizedRoles = [authorizedRoles];
         }
+        return (isAuthenticated && authorizedRoles.indexOf(role) !== -1);
+    }
 
-        var isAuthorized = function(authorizedRoles) {
-            if (!angular.isArray(authorizedRoles)) {
-                authorizedRoles = [authorizedRoles];
-            }
-            return (isAuthenticated && authorizedRoles.indexOf(role) !== -1);
-        }
-
-        return {
-            login: login,
-            logout: logout,
-            isAuthenticated: function() { 
-                loadUserCredentials();
-                return isAuthenticated; },
-            username: function() { return username; },
-            role: function() { return role; }
-        }
-    })
+    return {
+        login: login,
+        logout: logout,
+        isAuthenticated: function() { 
+            loadUserCredentials();
+            return isAuthenticated; },
+        username: function() { return username; },
+        role: function() { return role; }
+    }
+})
 
 .factory('AuthInterceptor', function($rootScope, $q, AUTH_EVENTS) {
     return {
