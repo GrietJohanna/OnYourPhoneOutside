@@ -29,8 +29,8 @@ angular.module('starter.services.model', [])
 
 .factory('Persoon', function(Actor) {
     class Persoon extends Actor {
-        constructor(name,id, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
-            super(name,id, { photo });
+        constructor(name, id, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
+            super(name, id, { photo });
             this.job = job;
             this.company = company;
             this.location = location;
@@ -48,8 +48,8 @@ angular.module('starter.services.model', [])
 
 .factory('Club', function(Actor) {
     class Club extends Actor {
-        constructor(name,id, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
-            super(name,id, { photo });
+        constructor(name, id, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
+            super(name, id, { photo });
             this.location = location;
             this.streetname = streetname;
         }
@@ -59,8 +59,9 @@ angular.module('starter.services.model', [])
 
 .factory('Activity', function() {
     class Activity {
-        constructor(name, { date, img, madeBy, when } = { img: "yoga1.jpg", madeBy: "" }) { //img is optioneel, date is verplicht
+        constructor(name, id, { date, img, madeBy, when } = { img: "yoga1.jpg", madeBy: "" }) { //img is optioneel, date is verplicht
             this.name = name;
+            this.id = id;
             this.madeBy = madeBy;
             this.when = when;
             this.photo = img;

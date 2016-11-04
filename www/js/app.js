@@ -112,12 +112,12 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
                 }
             }
         })
-        .state('tab.activity-detail', {
-            url: '/chats/:chatId',
+        .state('tab.activ-detail', {
+            url: '/activ/:activId',
             views: {
-                'tab-chats': {
-                    templateUrl: 'templates/details/chat-detail.html',
-                    controller: 'ChatDetailCtrl'
+                'tab-activ': {
+                    templateUrl: 'templates/details/activ-detail.html',
+                    controller: 'ActivDetailCtrl'
                 }
             }
         })

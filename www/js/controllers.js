@@ -43,7 +43,7 @@ angular.module('starter.controllers', [])
     }
     var activities = CommunityService.activities.query({ "limit": 500 }, function() {
         activities.forEach(function(element) {
-            this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+            this.createActiv(new Activity(element.name, element.id, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
         }, $scope.me)
         Me = $scope.me;
     });
@@ -80,10 +80,15 @@ angular.module('starter.controllers', [])
 })
 
 .controller('ClubDetailCtrl', function($scope, $stateParams, Club, CommunityService, django_host) {
-    var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
-        $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
+        var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
+            $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
+        })
     })
-})
+    .controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams) {
+        var activity = CommunityService.activities.get({ id: $stateParams.activId }, function() {
+            $scope.activity = new Activity(activity.name, activity.id, { img: django_host.url + "" + activity.picture, when: new Date(activity.start_date) });
+        })
+    })
 
 .controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService, django_host) {
     $scope.data = {};
@@ -129,26 +134,27 @@ angular.module('starter.controllers', [])
         }
         getMyStuff(user.id);
     });
-    function getMyStuff(id){
+
+    function getMyStuff(id) {
         var activities = CommunityService.me.created.activities.query({ "limit": 500 }, function() {
-        activities.forEach(function(element) {
-            this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-        }, $scope.me)
-        Me = $scope.me;
-    });
+            activities.forEach(function(element) {
+                this.createActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+            }, $scope.me)
+            Me = $scope.me;
+        });
 
         var activities = CommunityService.me.activities.query({ "limit": 500 }, function() {
-        activities.forEach(function(element) {
-            this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-        }, $scope.me)
-        Me = $scope.me;
-    });
+            activities.forEach(function(element) {
+                this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+            }, $scope.me)
+            Me = $scope.me;
+        });
 
         var activities = CommunityService.me.created.clubs.query({ "limit": 500 }, function() {
-        activities.forEach(function(element) {
-            this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
-        }, $scope.OwnedClubs)
-    });
+            activities.forEach(function(element) {
+                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+            }, $scope.OwnedClubs)
+        });
 
     }
     // CommunityService.me().then(

@@ -9,7 +9,7 @@
       </select>
         </div>
         <ion-list id="activities">
-            <ion-item ng-repeat="act in getActivities()| orderBy: 'when'|filter : filterTime" class="item-remove-animate item-thumbnail-left" type="item-text-wrap">
+            <ion-item ng-repeat="act in getActivities()| orderBy: 'when'|filter : filterTime" class="item-remove-animate item-thumbnail-left" type="item-text-wrap" href="#/tab/activ/{{act.id}}">
                 <img ng-src="{{act.photo}}" />
                 <h3>{{act.when | date : 'd MMM - ha' }}</h3>
                 <h2>{{act.name}}</h2>
