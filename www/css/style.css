@@ -190,3 +190,10 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
     transform: rotateY(1turn);
     transition: all 1s ease-in-out;
 }
+
+#club-details h1, 
+#club-details h2,
+#club-details h3 {
+    text-align: center;
+    text-transform: uppercase;
+}

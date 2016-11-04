@@ -51,19 +51,11 @@ angular.module('starter.services', ['ngResource'])
 
 .factory('CommunityService', function($resource, django_host,$http) {
 
-    var me = function() {
-    var req = {
-        method: 'GET',
-        url: "https://" + django_host.url + '/api/me' 
-    };
-        return $http(req);
-    }
-
     return {
         activities: $resource(django_host.url + "/api/activity/:id", {}, {}),
         clubs: $resource(django_host.url + "/api/club/:id", {}, {}),
         users: $resource(django_host.url + "/api/user/:id", {}, {}),
-        me:me
+        me: $resource(django_host.url + "/api/me/",{},{})
     }
 })
 

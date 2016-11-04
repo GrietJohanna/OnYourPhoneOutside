@@ -1,40 +1,40 @@
 angular.module('starter.controllers', [])
-.controller('AppCtrl', function($rootScope, $state, $scope, $ionicPopup, AuthService, AUTH_EVENTS) {
-    $scope.username = AuthService.username();
+    .controller('AppCtrl', function($rootScope, $state, $scope, $ionicPopup, AuthService, AUTH_EVENTS) {
+        $scope.username = AuthService.username();
 
-    $scope.$on(AUTH_EVENTS.notAuthorized, function(event) {
-        var alertPopup = $ionicPopup.alert({
-            title: 'Unauthorized',
-            template: 'You are not allowed to acces this resource.'
-        })
-    });
-    $scope.$on(AUTH_EVENTS.notAuthenticated, function(event) {
-        AuthService.logout();
-        $state.go('login');
-        var alertPopup = $ionicPopup.alert({
-            title: 'Session lost',
-            template: 'Sorry, you have you log in again.'
-        })
-    });
+        $scope.$on(AUTH_EVENTS.notAuthorized, function(event) {
+            var alertPopup = $ionicPopup.alert({
+                title: 'Unauthorized',
+                template: 'You are not allowed to acces this resource.'
+            })
+        });
+        $scope.$on(AUTH_EVENTS.notAuthenticated, function(event) {
+            AuthService.logout();
+            $state.go('login');
+            var alertPopup = $ionicPopup.alert({
+                title: 'Session lost',
+                template: 'Sorry, you have you log in again.'
+            })
+        });
 
-    $rootScope.setCurrentUsername = function(name) {
-        $scope.username = name;
-    }
-})
-.controller('DashCtrl', function($scope, CommunityService, Club, django_host) {
-    $scope.clubs = [];
-    var community = CommunityService.clubs.query({ "limit": 500 }, function() {
-        community.forEach(function(element) {
-            this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
-        }, $scope.clubs);
-    });
-})
+        $rootScope.setCurrentUsername = function(name) {
+            $scope.username = name;
+        }
+    })
+    .controller('DashCtrl', function($scope, CommunityService, Club, django_host) {
+        $scope.clubs = [];
+        var community = CommunityService.clubs.query({ "limit": 500 }, function() {
+            community.forEach(function(element) {
+                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+            }, $scope.clubs);
+        });
+    })
 
 .controller('ChallengesCtrl', function($scope, Me) {
     $scope.likes = Me.interests;
 })
 
-.controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser,django_host) {
+.controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser, django_host) {
     $scope.me = Me;
     $scope.time = "future";
 
@@ -119,21 +119,23 @@ angular.module('starter.controllers', [])
     $scope.unfollow = function(club) {
         Me.unfollowClub(club);
     };
-    // var user = CommunityService.users.get({ id: 31 }, function() {
-    //     $scope.myProfile.name = user.name;
-    //     if (user.picture !== null) {
-    //         $scope.myProfile.photo = django_host.url + "" + user.picture;
-    //     }
+    var user = CommunityService.me.get({}, function() {
+        $scope.myProfile.name = user.first_name + " " + user.last_name;
+        $scope.myProfile.job = user.department;
+        $scope.myProfile.id = user.id;
+        if (user.picture !== null) {
+            $scope.myProfile.photo = django_host.url + "" + user.picture;
+        }
 
-    // });
-    CommunityService.me().then(
-        function(response){
+    });
+    // CommunityService.me().then(
+    //     function(response){
 
-            $scope.myProfile.name = new Persoon()
-                //name,id, { job, company, location, photo }
-        },
-        function(){}
-    );
+    //         $scope.myProfile.name = new Persoon();
+    //             //name,id, { job, company, location, photo }
+    //     },
+    //     function(){}
+    // );
 
     $scope.filterTime = function(value, index, array) {
         console.log($scope.time);

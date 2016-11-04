@@ -1,23 +1,48 @@
-<ion-view view-title="clubname">
-    <ion-content class="padding" id="clubdetails">
+<ion-view view-title="CLUB DETAILS">
+    <ion-content class="padding" id="club-details">
         <img src="{{club.photo}}" alt="" class="full-image">
-        <h2>Club Name
-            <h2>
-                <div class="ambassador-slider">
-                    <h2>Ambassador Name </h2>
-                    <p>Ambassador Message</p>
-                </div>
-                <div class="club club-activities">
-                </div>
-                <div class="club club-members">
-                </div>
+        <h1>{{club.name}}</h1>
+        <h2></h2>
+        <div class="ambassador-slider">
+            <h2>Ambassador Name </h2>
+            <p>Ambassador Message</p>
+        </div>
+        <div class="club club-activities">
+            <h3>Upcoming Activities</h3>
+        </div>
+        <div class="club club-members">
+            <h3>Members</h3>
+        </div>
+
 
     </ion-content>
-
-    <div class="bar bar-footer">
-        <button class="button button-clear">Left</button>
-        <div class="title">Title</div>
-        <button class="button button-clear">Right</button>
-    </div>
-
 </ion-view>
+
+<!--<div class="bar bar-footer bar-balanced">
+    <button class="button button-balanced">Left</button>
+    <button class="button button-balanced">Right</button>
+</div>-->
+
+<!--<div class="bar bar-footer bar-balanced button-bar">
+    <div class="button-bar">
+        <a class="button">First</a>
+        <a class="button">Second</a>
+    </div>
+</div>-->
+
+
+
+<!--<div class="bar bar-footer">
+    <div class="tabs">
+        <a class="tab-item">Home</a>
+        <a class="tab-item">Favorites</a>
+        <a class="tab-item">Settings</a>
+    </div>
+</div>-->
+
+<div class="bar bar-footer">
+    <div class="tabs tabs-icon-top tabs-color-assertive tabs-background-assertive tabs-balanced">
+        <a class="tab-item"><i class="icon ion-star"></i></a>
+        <a class="tab-item"><i class="icon ion-image"></i></a>
+    </div>
+</div>
