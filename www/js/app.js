@@ -168,7 +168,7 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
         .state('tab.action-detail', {
             url: '/actions/:actionId',
             views: {
-                'tab-challenages': {
+                'tab-challenges': {
                     templateUrl: 'templates/details/action-detail.html',
                     controller: 'ActionDetailCtrl'
                 }
