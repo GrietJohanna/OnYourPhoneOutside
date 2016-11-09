@@ -6,7 +6,7 @@
         </div>
         <div class="list">
             <div class="tabs">
-                <a class="tab-item" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
+                <a class="tab-item" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
                     {{level.niveau}}
                 </a>
             </div>
