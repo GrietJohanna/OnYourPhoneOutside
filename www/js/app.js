@@ -102,8 +102,7 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
                 }
             }
         })
-
-    .state('tab.account', {
+        .state('tab.account', {
             url: '/account',
             views: {
                 'tab-account': {
@@ -156,7 +155,26 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
                     controller: 'ChatDetailCtrl'
                 }
             }
-        });
+        })
+        .state('tab.challenge-detail', {
+            url: '/challenges/:challengeId',
+            views: {
+                'tab-challenges': {
+                    templateUrl: 'templates/details/challenge-detail.html',
+                    controller: 'ChallengeDetailCtrl'
+                }
+            }
+        })
+        .state('tab.action-detail', {
+            url: '/actions/:actionId',
+            views: {
+                'tab-challenages': {
+                    templateUrl: 'templates/details/action-detail.html',
+                    controller: 'ActionDetailCtrl'
+                }
+            }
+        })
+        ;
 
     // if none of the above states are matched, use this as the fallback
     $urlRouterProvider.otherwise('/login');

@@ -1,34 +1,34 @@
 angular.module('starter.controllers', [])
-    .controller('AppCtrl', function($rootScope, $state, $scope, $ionicPopup, AuthService, AUTH_EVENTS) {
-        $scope.username = AuthService.username();
+.controller('AppCtrl', function($rootScope, $state, $scope, $ionicPopup, AuthService, AUTH_EVENTS) {
+    $scope.username = AuthService.username();
 
-        $scope.$on(AUTH_EVENTS.notAuthorized, function(event) {
-            var alertPopup = $ionicPopup.alert({
-                title: 'Unauthorized',
-                template: 'You are not allowed to acces this resource.'
-            })
-        });
-        $scope.$on(AUTH_EVENTS.notAuthenticated, function(event) {
-            AuthService.logout();
-            $state.go('login');
-            var alertPopup = $ionicPopup.alert({
-                title: 'Session lost',
-                template: 'Sorry, you have you log in again.'
-            })
-        });
+    $scope.$on(AUTH_EVENTS.notAuthorized, function(event) {
+        var alertPopup = $ionicPopup.alert({
+            title: 'Unauthorized',
+            template: 'You are not allowed to acces this resource.'
+        })
+    });
+    $scope.$on(AUTH_EVENTS.notAuthenticated, function(event) {
+        AuthService.logout();
+        $state.go('login');
+        var alertPopup = $ionicPopup.alert({
+            title: 'Session lost',
+            template: 'Sorry, you have you log in again.'
+        })
+    });
 
-        $rootScope.setCurrentUsername = function(name) {
-            $scope.username = name;
-        }
-    })
-    .controller('DashCtrl', function($scope, CommunityService, Club, django_host) {
-        $scope.clubs = [];
-        var community = CommunityService.clubs.query({ "limit": 500 }, function() {
-            community.forEach(function(element) {
-                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
-            }, $scope.clubs);
-        });
-    })
+    $rootScope.setCurrentUsername = function(name) {
+        $scope.username = name;
+    }
+})
+.controller('DashCtrl', function($scope, CommunityService, Club, django_host) {
+    $scope.clubs = [];
+    var community = CommunityService.clubs.query({ "limit": 500 }, function() {
+        community.forEach(function(element) {
+            this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+        }, $scope.clubs);
+    });
+})
 
 .controller('ChallengesCtrl', function($scope, Me, ChallengeService, Challenge, Level, Action) {
     $scope.likes = Me.interests;
@@ -71,7 +71,7 @@ angular.module('starter.controllers', [])
         Me = $scope.me;
     });
     $scope.filterTime = function(value, index, array) {
-        console.log($scope.time);
+        // console.log($scope.time);
         var sel = $scope.time;
         if (sel != "future" && sel != "past") return true;
         if (sel == "future") {
@@ -106,12 +106,29 @@ angular.module('starter.controllers', [])
         var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
             $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
         })
+})
+
+.controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams) {
+    var activity = CommunityService.activities.get({ id: $stateParams.activId }, function() {
+        $scope.activity = new Activity(activity.name, activity.id, { img: django_host.url + "" + activity.picture, when: new Date(activity.start_date) });
     })
-    .controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams) {
-        var activity = CommunityService.activities.get({ id: $stateParams.activId }, function() {
-            $scope.activity = new Activity(activity.name, activity.id, { img: django_host.url + "" + activity.picture, when: new Date(activity.start_date) });
-        })
-    })
+})
+
+.controller('ChallengeDetailCtrl', function($scope, Me, $stateParams){
+    $scope.chal = Me.getChallenge(1);
+    $scope.selected_level;
+    
+    $scope.switch = function(level){
+        $scope.selected_level = level;
+    }
+})
+
+.controller('ActionDetailCtrl', function($scope, Me, $stateParams){
+//get out actions
+
+//be able to post out completion 
+
+})
 
 .controller('LoginCtrl', function($scope, $state, AuthService, $ionicPopup, CommunityService, django_host) {
     $scope.data = {};

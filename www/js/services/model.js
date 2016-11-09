@@ -46,6 +46,14 @@ angular.module('starter.services.model', [])
         addChallenge(challenge) {
             this.challenges.push(challenge);
         }
+        getChallenge(id){
+            for (var i = this.challenges.length - 1; i >= 0; i--) {
+                if(this.challenges[i].id == id){
+                    return this.challenges[i];
+                }
+            }
+
+        }
 
     }
     return Persoon;
