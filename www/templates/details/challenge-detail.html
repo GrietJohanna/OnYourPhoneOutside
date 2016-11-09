@@ -6,15 +6,15 @@
         </div>
         <div class="list">
             <div class="tabs">
-                <a class="tab-item" ng-repeat="level in chal.levels" ng-click="switch(level.id)">
-                    {{level.name}}
+                <a class="tab-item" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
+                    {{level.niveau}}
                 </a>
             </div>
         </div>
-        <div class="list" ng-repeat="level in chal.levels">  
+        <div class="list" ng-repeat="level in chal.levels | filter:selected_level">
+            <!--<h3>{{level.name}}</h3>-->
             <a class="item item-icon-left" href="#/tab/actions/{{act.id}}" ng-repeat="act in level.actions">
-                <i class="icon ion-android-bulb"></i>
-                {{act.name}}
+                <i class="icon ion-android-bulb"></i> {{act.name}}
                 <span class="item-note">
                 {{act.timeOfDay}}
                 </span>
@@ -25,44 +25,3 @@
 
     </ion-content>
 </ion-view>
-
-
-
-<!--<ion-header>
-    <ion-navbar>
-        <button menuToggle>
-            <ion-icon name="menu"></ion-icon>
-        </button>
-        <ion-title>{{selectedItem.name}}</ion-title>
-    </ion-navbar>
-</ion-header>-->
-
-<!--<ion-content>
-    <div class="card-background-page">
-        <ion-card>
-            <img src="http://cloudcomputingbuzznews.com/wp-content/uploads/2014/11/why-drink-water.jpg" />
-            <div class="card-title">{{selectedItem.name}}</div>
-            <div class="card-subtitle">6 Levels</div>
-        </ion-card>
-    </div>
-    <div padding>
-        <ion-segment [(ngModel)]="levelSelect">
-            <ion-segment-button *ngFor="let level of levels" value="{{level.id}}" [disabled]="level.id > 3">
-                {{level.id}}
-            </ion-segment-button>
-        </ion-segment>
-    </div>
-    <div [ngSwitch]="levelSelect">
-        <div *ngFor="let level of levels; let i = index;" *ngSwitchCase="'action.level'" class="switcher">
-            <ion-list>
-                <ion-item *ngFor="let action of level.actions" (click)="itemTapped($event, action)"> 
-
-                    <ion-thumbnail item-left>
-                        <img src="http://www.ssmpuc.com/UploadedFiles/images/water/drinking-water.jpg">
-                    </ion-thumbnail>
-                    <h2>{{action.name}}</h2>         
-                </ion-item>
-            </ion-list>
-        </div>
-    </div>
-</ion-content>-->
