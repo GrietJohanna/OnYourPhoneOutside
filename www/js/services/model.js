@@ -35,6 +35,7 @@ angular.module('starter.services.model', [])
             this.company = company;
             this.location = location;
             this.clubs = [];
+            this.challenges = [];
         }
         followClub(club) {
             this.clubs.push(club);
@@ -42,6 +43,10 @@ angular.module('starter.services.model', [])
         unfollowClub(club) {
             this.clubs.splice(this.clubs.indexOf(club), 1);
         }
+        addChallenge(challenge) {
+            this.challenges.push(challenge);
+        }
+
     }
     return Persoon;
 })
@@ -77,4 +82,70 @@ angular.module('starter.services.model', [])
         }
     }
     return Interest;
+})
+
+.factory('Challenge', function() {
+    class Challenge {
+        constructor(name, id, description, focus, start_date, img, levels) {
+            this.name = name;
+            this.id = id;
+            this.description = description;
+            this.focus = focus;
+            this.start_date = start_date;
+            this.img = img;
+            this.levels = levels;
+        }
+        getProgress() {
+            let sum = 0;
+            for (let level of this.levels) {
+                if (level.isComplete()) sum++;
+            }
+            return sum / this.levels.length;
+        }
+        getLabel() {
+            if (this.levels.length === 0) {
+                return "Play now!";
+            } else {
+                return this.getProgress() * 100 + "%";
+            }
+        }
+        getPercentage(){return this.getProgress()*100 || 0 + "%";}
+    }
+    return Challenge;
+})
+
+.factory('Level', function() {
+    class Level {
+        constructor(name, id, description, challenge, niveau, actions) { //img is optioneel, date is verplicht
+            this.name = name;
+            this.id = id;
+            this.description = description;
+            this.challenge = challenge;
+            this.niveau = niveau;
+            this.actions = actions;
+        }
+        isComplete() {
+            for (let action of this.actions) {
+                if (action.isComplete()) return true;
+            }
+        }
+    }
+    return Level;
+})
+
+.factory('Action', function() {
+    class Action {
+        constructor(id, level, name, description, timeOfDay, completed) {
+            this.id = id;
+            this.level = level;
+            this.name = name;
+            this.description = description;
+            this.timeOfDay = timeOfDay;
+            this.completed = completed;
+        }
+        isComplete() {
+            return this.completed;
+        }
+    }
+    return Action;
 });

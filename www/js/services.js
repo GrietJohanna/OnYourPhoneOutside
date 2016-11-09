@@ -36,8 +36,6 @@ angular.module('starter.services', ['ngResource'])
 })
 
 .factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, django_host) {
-
-
     var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
     //$scope.savedLoadouts= planetsails.loadout.query({"limit":500});
     var activities = CommunityService.activities.query({ "limit": 500 }, function() {
@@ -67,24 +65,14 @@ angular.module('starter.services', ['ngResource'])
     }
 })
 
-.factory('ActivityService', function(Activity, CommunityService, django_host) {
-    var activities = [];
-    var community = CommunityService.activities.query({ "limit": 500 }, function() {
-        community.forEach(function(element) {
-            this.push(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-        }, activities)
-    });
-    return activities;
-})
+.factory('ChallengeService', function($resource, django_host, $http) {
 
-.factory('ClubService', function(Club, CommunityService) {
-    var clubs = [];
-    var community = CommunityService.activities.query({ "limit": 500 }, function() {
-        community.forEach(function(element) {
-            this.push(new Club(element.name, { photo: element.picture }));
-        }, clubs)
-    });
-    return clubs;
+    return {
+        challenges: $resource(django_host.url + "/api/challenge/:id", {}, {}),
+        levels: $resource(django_host.url + "/api/level/:id", {}, {}),
+        actions: $resource(django_host.url + "/api/action/:id", {}, {}),
+        fullchallenges: $resource(django_host.url + "/api/fullChallenge")
+    }
 })
 
 .factory('PersoonRepo', function() {
@@ -103,7 +91,7 @@ angular.module('starter.services', ['ngResource'])
 .factory('Me', function(Persoon, Interest, Club, Activity) {
     //this holds our global profile info
     //its a singleton, usually obtained from our backend
-    var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
+    var me = new Persoon("Michael Gets", 5, { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
     //me.changeMeta({job:"Sales"});
 
     me.addIntrest(new Interest("Bowling"));
