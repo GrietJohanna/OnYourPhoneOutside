@@ -115,7 +115,7 @@ angular.module('starter.controllers', [])
 })
 
 .controller('ChallengeDetailCtrl', function($scope, Me, $stateParams) {
-    $scope.chal = Me.getChallenge(1);
+    $scope.chal = Me.getChallenge($stateParams.challengeId);
     $scope.selected_level = { id: 1 };
 
     $scope.switch = function(x) {
@@ -123,10 +123,20 @@ angular.module('starter.controllers', [])
     }
 })
 
-.controller('ActionDetailCtrl', function($scope, Me, $stateParams) {
-    //get out actions
+.controller('ActionDetailCtrl', function($scope, Me, $stateParams, ChallengeService, Action) {
+    $scope.action = {};
+    var api_action = ChallengeService.actions.get({ id: $stateParams.actionId }, function() {
+        if (!!api_action.player) {
+            if (api_action.player.includes(Me.id)) var completed = true;
+            else var completed = false;
+        } else completed = false;
+        $scope.action = new Action(api_action.id, api_action.levels[0], api_action.name, api_action.description, api_action.timeOfDay, completed)
+    })
 
-    //be able to post out completion 
+    $scope.completeAction = function(){
+        //Post the player id to the endpoint!
+    }
+
 
 })
 

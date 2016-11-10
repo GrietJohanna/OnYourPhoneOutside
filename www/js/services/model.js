@@ -29,7 +29,7 @@ angular.module('starter.services.model', [])
 
 .factory('Persoon', function(Actor) {
     class Persoon extends Actor {
-        constructor(name, id, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "person_img.jpg" }) {
+        constructor(name, id, { job, company, location, photo } = { job: "Employee", company: "", location: "België", photo: "aqua-bg.jpg" }) {
             super(name, id, { photo });
             this.job = job;
             this.company = company;
@@ -46,9 +46,9 @@ angular.module('starter.services.model', [])
         addChallenge(challenge) {
             this.challenges.push(challenge);
         }
-        getChallenge(id){
+        getChallenge(id) {
             for (var i = this.challenges.length - 1; i >= 0; i--) {
-                if(this.challenges[i].id == id){
+                if (this.challenges[i].id == id) {
                     return this.challenges[i];
                 }
             }
@@ -117,7 +117,7 @@ angular.module('starter.services.model', [])
                 return this.getProgress() * 100 + "%";
             }
         }
-        getPercentage(){return this.getProgress()*100 || 0 + "%";}
+        getPercentage() { return this.getProgress() * 100 || 0 + "%"; }
     }
     return Challenge;
 })
