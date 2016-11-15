@@ -9974,6 +9974,6 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
 
 /*challenges vooruitgang*/
 .finished {
-  border: red solid 2px;
+  border: #EF005D solid 2px;
   background: #2F8878;
   color: white; }
