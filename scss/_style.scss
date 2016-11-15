@@ -1,0 +1,45 @@
+
+ /*overriding theme balanced to medium aquamarine*/
+ 
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active,
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.active,
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
+     color: #32CD99;
+ }
+ 
+ .tabs-striped.tabs-color-balanced .tab-item {
+     color: rgba(50, 205, 153, 0.4);
+ }
+ 
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.tab-item-active,
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.active,
+ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
+     border-color: #32CD99;
+     color: #32CD99;
+ }
+ /*custom icon*/
+ 
+ .icon-moov-it-header {
+     margin-top: 6px !important;
+ }
+ /*3d card flip 360 as requested*/
+ 
+ .rotate-picture {
+     transform-style: preserve-3d;
+     transform: rotateY(1turn);
+     transition: all 1s ease-in-out;
+ }
+ 
+ #club-details h1,
+ #club-details h2,
+ #club-details h3 {
+     text-align: center;
+     text-transform: uppercase;
+ }
+ /*challenges vooruitgang*/
+ 
+ .finished {
+     border: red solid 2px;
+     background: #2F8878;
+     color: white;
+ }

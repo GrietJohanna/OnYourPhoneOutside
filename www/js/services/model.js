@@ -72,7 +72,7 @@ angular.module('starter.services.model', [])
 
 .factory('Activity', function() {
     class Activity {
-        constructor(name, id, { date, img, madeBy, when } = { img: "yoga1.jpg", madeBy: "" }) { //img is optioneel, date is verplicht
+        constructor(name, id, { date, img, madeBy, when } = { img: "yoga1.jpg", madeBy: ""}) { //img is optioneel, date is verplicht
             this.name = name;
             this.id = id;
             this.madeBy = madeBy;

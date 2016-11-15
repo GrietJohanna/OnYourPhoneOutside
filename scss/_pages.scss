@@ -1,0 +1,175 @@
+.item-select {
+     min-height: 50px;
+ }
+ #profile{
+     h1, h2, h4 {
+        text-align: center;
+        font-weight: 600;
+    }
+    
+    h1 {
+        font-size: 24px;
+        text-transform: uppercase;
+    }
+    
+    h4 {
+        font-size: 16px;
+        color: #616161;
+    }
+    
+    h2 {
+        font-size: 18px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    h3 {
+        font-size: 17px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-left: 5px;
+    }
+    
+    img.mugshot {
+        height: 100%;
+    }
+    
+    div.mugshot-container {
+        height: 300px;
+        text-align: center;
+    }
+    
+    #overview {
+        width: 100%;
+        height: 190px;
+        background: no-repeat center/140% url("../img/assets/aqua-bg.jpg");
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    
+       svg {
+            margin: 0 auto;
+            height: 100%;
+            width: 126px;
+            /*minimal needed for drawing*/
+        }
+        
+        circle {
+            stroke: white;
+            stroke-width: 3;
+            fill: none;
+        }
+        
+        text {
+            text-anchor: middle;
+            font-family: Verdana;
+            font-size: 50px;
+            fill: white;
+            transform: translateY(17px);
+        }
+        
+        text.descr {
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+    }
+ }
+ 
+ .tags {
+     margin: 20px;
+     text-align: center;
+ 
+    &>span {
+        color: #32CD99;
+        /*mediumaquamarine tinten*/
+        font-size: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+ }
+ 
+ #activities {
+    img {
+        max-width: 120px;
+        border-radius: 10%;
+    }
+    
+    .item-content {
+        padding-left: 136px;
+    }
+    
+    h2 {
+        font-weight: 600;
+        text-align: left;
+    }
+    
+    .tags {
+        color: #32CD99;
+    }
+
+    i {
+        display: block;
+        text-align: right;
+        margin: 0 0 0 auto;
+    }
+ }
+ /*mock css*/
+ 
+ #challenges{
+    .progress {
+        width: 100%;
+        border: 1px solid lightgray;
+        display: inline-block;
+        height: 16px;
+    
+        .done {
+            background-color: #32CD99;
+            height: 100%;
+            margin: auto 0;
+            float: left;
+        
+            &.0 {
+                width: 40%;
+            }
+            
+            &.40 {}
+            
+            &.80 {}
+        }
+        
+        span {
+            top: -20px;
+            display: inline-block;
+        }
+    }
+ }
+
+  
+ #chatdetails  {   
+    .big {
+        height: 150px;
+    }
+    .person {
+        width: 64px;
+        height: 64px;
+        margin-left: 50px;
+    }
+ }
+ #activity-details{
+     .activity-header{
+         text-align: center;
+         h1,h2{
+             position: absolute;
+             bottom: 250px;
+             left:20%;
+             color: white;
+             -webkit-text-stroke: 2px $moovit_green;
+         }
+         h2{
+             bottom: 200px;
+         }
+         button {
+             bottom: 0px;
+         }
+     }
+ }

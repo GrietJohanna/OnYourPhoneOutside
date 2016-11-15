@@ -1,4 +1,13 @@
 {
-    "name": "Moov-It APP",
-    "app_id": "69681ce6"
+  "name": "Moov-It APP",
+  "app_id": "69681ce6",
+  "gulpStartupTasks": [
+    "sass",
+    "watch"
+  ],
+  "watchPatterns": [
+    "www/**/*",
+    "!www/lib/**/*",
+    "!www/**/*.map"
+  ]
 }

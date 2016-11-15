@@ -21,3 +21,9 @@ $ionicons-font-path: "../lib/ionic/fonts" !default;
 // Include all of Ionic
 @import "www/lib/ionic/scss/ionic";
 
+//Include App styles
+@import "scss/_values.scss";
+@import "scss/_components.scss";
+@import "scss/_pages.scss";
+@import "scss/_style.scss";
+

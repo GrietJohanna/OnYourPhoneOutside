@@ -108,9 +108,18 @@ angular.module('starter.controllers', [])
     })
 })
 
-.controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams) {
+.controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams, Persoon) {
     var activity = CommunityService.activities.get({ id: $stateParams.activId }, function() {
-        $scope.activity = new Activity(activity.name, activity.id, { img: django_host.url + "" + activity.picture, when: new Date(activity.start_date) });
+        var ctor = activity.creator; 
+        var creator = new Persoon(ctor.name, ctor.id, { 
+            photo : django_host.url+""+ctor.picture 
+        });
+
+        $scope.activity = new Activity(activity.name, activity.id, { 
+            img: django_host.url + "" + activity.picture, 
+            when: new Date(activity.start_date),
+            madeBy: creator
+        });
     })
 })
 
