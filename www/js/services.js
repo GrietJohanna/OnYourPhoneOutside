@@ -35,7 +35,7 @@ angular.module('starter.services', ['ngResource'])
     }
 })
 
-.factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, django_host, IWorld) {
+.factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, ChallengeService, Challenge,Level, Action, django_host, IWorld) {
     var global_user = new Persoon("", 5, { job: "", company: "", location: "" });
     var world = new IWorld();
 
@@ -56,6 +56,29 @@ angular.module('starter.services', ['ngResource'])
             }, world.clubs);
         });
         return clubs.$promise;
+    }
+
+    var getChallenges = function(){
+        var challenges = ChallengeService.fullchallenges.query({ "limit": 50 }, function() {
+            challenges.forEach(function(element) {
+                var levels = [];
+                for (var i = element.levels.length - 1; i >= 0; i--) {
+                    var actions = [];
+                    var api_level = element.levels[i];
+                    for (var j = api_level.actions.length - 1; j >= 0; j--) {
+                        api_action = api_level.actions[j];
+                        if (!!api_action.player) {
+                            if (api_action.player.includes(global_user.id)) var completed = true;
+                            else var completed = false;
+                        } else completed = false;
+                        actions.push(new Action(api_action.id, api_level.id, api_action.name, api_action.description, api_action.timeOfDay, completed))
+                    }
+                    levels.push(new Level(api_level.name, api_level.id, api_level.description, api_level.challenge, api_level.niveau, actions))
+                }
+                this.addChallenge(new Challenge(element.name, element.id, element.description, element.focus, element.start_date, element.challenge_picture, levels));
+            }, global_user)
+        })
+        return challenges.$promise;
     }
     //detail routes
     var getActivity = function (id){
@@ -88,7 +111,8 @@ angular.module('starter.services', ['ngResource'])
         getActivities : getActivities,
         getClubs : getClubs,
         me : global_user,
-        world : world
+        world : world,
+        getChallenges : getChallenges
     }
 })
 
