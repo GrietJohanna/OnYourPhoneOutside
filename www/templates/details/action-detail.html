@@ -3,11 +3,13 @@
         <h2>{{action.name}}</h2>
         <p>{{action.description}}</p>
 
-
+        <h2>{{action.completed}}</h2>
+        <h2 ng-show="action.completed">complete</h2>
+        <h2 ng-hide="action.completed">todo</h2>
     </ion-content>
 
     <div class="bar bar-footer bar-balanced">
-  <div class="title">Complete it!</div>
-</div>
+    <div class="title" ng-click="completeAction()">Complete it!</div>
+    </div>
 
 </ion-view>

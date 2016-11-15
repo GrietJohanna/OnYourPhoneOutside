@@ -75,7 +75,9 @@ angular.module('starter.services', ['ngResource'])
                     }
                     levels.push(new Level(api_level.name, api_level.id, api_level.description, api_level.challenge, api_level.niveau, actions))
                 }
-                this.addChallenge(new Challenge(element.name, element.id, element.description, element.focus, element.start_date, element.challenge_picture, levels));
+                var challenge_obj = new Challenge(element.name, element.id, element.description, element.focus, element.start_date, element.challenge_picture, levels);
+                this.addChallenge(challenge_obj);
+                world.challenges.push(challenge_obj);
             }, global_user)
         })
         return challenges.$promise;

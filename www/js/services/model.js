@@ -66,6 +66,17 @@ angular.module('starter.services.model', [])
             }
 
         }
+        getAction(id){
+            for (var c = this.challenges.length - 1; c >= 0; c--) {
+                for (var i = this.challenges[c].levels.length - 1; i >= 0; i--) {
+                    for (var j = this.challenges[c].levels[i].actions.length - 1; j >= 0; j--) {
+                        if (this.challenges[c].levels[i].actions[j].id == id) {
+                            return this.challenges[c].levels[i].actions[j];
+                        }
+                    }
+                }
+            }
+        }
 
     }
     return Persoon;
@@ -130,6 +141,16 @@ angular.module('starter.services.model', [])
             }
         }
         getPercentage() { return this.getProgress() * 100 || 0 + "%"; }
+
+        getAction(id){
+            for (var i = this.levels.length - 1; i >= 0; i--) {
+                for (var j = this.levels[i].actions.length - 1; j >= 0; j--) {
+                    if (this.levels[i].actions[j].id == id) {
+                        return this.levels[i].actions[j];
+                    }
+                }
+            }
+        }
     }
     return Challenge;
 })
@@ -166,6 +187,7 @@ angular.module('starter.services.model', [])
         isComplete() {
             return this.completed;
         }
+        complete(){this.completed = true;}
     }
     return Action;
 });
