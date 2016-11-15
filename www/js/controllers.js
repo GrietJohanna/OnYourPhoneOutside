@@ -105,7 +105,7 @@ angular.module('starter.controllers', [])
     }
 })
 
-.controller('ActionDetailCtrl', function($scope, Me, $stateParams, ChallengeService, Action, Community) {
+.controller('ActionDetailCtrl', function($scope, $stateParams, Community, $cordovaCamera) {
     $scope.action = {};
     $scope.action = Community.me.getAction($stateParams.actionId);
     // var api_action = ChallengeService.actions.get({ id: $stateParams.actionId }, function() {
@@ -121,6 +121,31 @@ angular.module('starter.controllers', [])
         //do it in a service duh
         $scope.action.complete();
     }
+
+    
+  document.addEventListener("deviceready", function () {
+
+    var options = {
+      quality: 50,
+      destinationType: Camera.DestinationType.DATA_URL,
+      sourceType: Camera.PictureSourceType.CAMERA,
+      allowEdit: true,
+      encodingType: Camera.EncodingType.JPEG,
+      targetWidth: 100,
+      targetHeight: 100,
+      popoverOptions: CameraPopoverOptions,
+      saveToPhotoAlbum: false,
+	  correctOrientation:true
+    };
+
+    $cordovaCamera.getPicture(options).then(function(imageData) {
+      var image = document.getElementById('myImage');
+      image.src = "data:image/jpeg;base64," + imageData;
+    }, function(err) {
+      // error
+    });
+
+  }, false);
 
 
 })
