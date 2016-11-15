@@ -35,16 +35,61 @@ angular.module('starter.services', ['ngResource'])
     }
 })
 
-.factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, django_host) {
-    var me = new Persoon("Michael Gets", { job: "Sales Manager", company: "Gets.inc", location: "Brussel" });
-    //$scope.savedLoadouts= planetsails.loadout.query({"limit":500});
-    var activities = CommunityService.activities.query({ "limit": 500 }, function() {
-        activities.forEach(function(element) {
-            this.addActiv(new Activity(element.name, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-        }, me)
-    });
-    return me;
+.factory('Community', function(Persoon, Interest, Club, Activity, CommunityService, django_host, IWorld) {
+    var global_user = new Persoon("", 5, { job: "", company: "", location: "" });
+    var world = new IWorld();
 
+    var getActivities = function (){
+
+            var activities = CommunityService.activities.query({ "limit": 500 }, function() {
+            activities.forEach(function(element) {
+                this.createActiv(new Activity(element.name, element.id, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
+            }, global_user)
+        });
+        return activities.$promise;
+    }
+
+    var getClubs = function(){
+        var clubs = CommunityService.clubs.query({ "limit": 500 }, function() {
+            clubs.forEach(function(element) {
+                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+            }, world.clubs);
+        });
+        return clubs.$promise;
+    }
+    //detail routes
+    var getActivity = function (id){
+    //     var activity = CommunityService.activities.get({ id: id }, function() {
+
+    //     var ctor = activity.creator; 
+    //     var creator = new Persoon(ctor.name, ctor.id, { 
+    //         photo : django_host.url+""+ctor.picture 
+    //     });
+    //     if (!!activity.creator){
+    //         if(world.users.includes())
+    //     }
+
+    //     $scope.activity = new Activity(activity.name, activity.id, { 
+    //         img: django_host.url + "" + activity.picture, 
+    //         when: new Date(activity.start_date),
+    //         madeBy: creator
+    //     });
+    // })
+    }
+
+
+
+    var activity = {
+        get : getActivity
+    }
+
+
+    return  {
+        getActivities : getActivities,
+        getClubs : getClubs,
+        me : global_user,
+        world : world
+    }
 })
 
 .factory('CommunityService', function($resource, django_host, $http) {

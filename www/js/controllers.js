@@ -21,12 +21,10 @@ angular.module('starter.controllers', [])
             $scope.username = name;
         }
     })
-    .controller('DashCtrl', function($scope, CommunityService, Club, django_host) {
+    .controller('DashCtrl', function($scope,Community) {
         $scope.clubs = [];
-        var community = CommunityService.clubs.query({ "limit": 500 }, function() {
-            community.forEach(function(element) {
-                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
-            }, $scope.clubs);
+        Community.getClubs().then(function(){
+            $scope.clubs = Community.world.clubs;
         });
     })
 
@@ -57,19 +55,13 @@ angular.module('starter.controllers', [])
     })
 })
 
-.controller('ActivCtrl', function($scope, Me, Community, CommunityService, Activity, AppUser, django_host) {
-    $scope.me = Me;
+.controller('ActivCtrl', function($scope, Community) {
     $scope.time = "future";
 
-    $scope.getActivities = function() {
-        return $scope.me.activities;
-    }
-    var activities = CommunityService.activities.query({ "limit": 500 }, function() {
-        activities.forEach(function(element) {
-            this.createActiv(new Activity(element.name, element.id, { img: django_host.url + "" + element.picture, when: new Date(element.start_date) }));
-        }, $scope.me)
-        Me = $scope.me;
+    Community.getActivities().then(function(){
+        $scope.me = Community.me;
     });
+
     $scope.filterTime = function(value, index, array) {
         // console.log($scope.time);
         var sel = $scope.time;

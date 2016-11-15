@@ -1,6 +1,18 @@
 //ES2015 Below, don't freak out
 angular.module('starter.services.model', [])
+.factory('IWorld', function(){
+    class IWorld {
+        constructor() {
+            this.interests = [];
+            this.activities = [];
+            this.challenges = [];
+            this.clubs =[];
+            this.users = [];
+        }   
 
+    }
+    return IWorld;
+})
 .factory('Actor', function() {
     class Actor {
         constructor(name, id, { photo }) {
