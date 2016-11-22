@@ -21,12 +21,12 @@ angular.module('starter.controllers', [])
             $scope.username = name;
         }
     })
-    .controller('DashCtrl', function($scope,Community) {
-        $scope.clubs = [];
-        Community.getClubs().then(function(){
-            $scope.clubs = Community.world.clubs;
-        });
-    })
+.controller('DashCtrl', function($scope,Community) {
+    $scope.clubs = [];
+    Community.getClubs().then(function(){
+        $scope.clubs = Community.world.clubs;
+    });
+})
 
 .controller('ChallengesCtrl', function($scope, Me, ChallengeService, Challenge, Level, Action, Community) {
     $scope.likes = Me.interests;

@@ -18,6 +18,20 @@
     <!-- cordova script (this will be a 404 during development) -->
     <script src="cordova.js"></script>
 
+    <!-- firebase -->
+    <script src="https://www.gstatic.com/firebasejs/3.6.1/firebase.js"></script>
+    <script>
+    // Initialize Firebase
+    var config = {
+        apiKey: "AIzaSyBVcf9PKXRn_87uyfO_oQQ38eh5whvuA70",
+        authDomain: "moovitmobile-1479138245849.firebaseapp.com",
+        databaseURL: "https://moovitmobile-1479138245849.firebaseio.com",
+        storageBucket: "moovitmobile-1479138245849.appspot.com",
+        messagingSenderId: "315371166288"
+    };
+    firebase.initializeApp(config);
+    </script>
+
     <!-- your app's js -->
     <script src="js/app.js"></script>
     <script src="js/controllers.js"></script>
