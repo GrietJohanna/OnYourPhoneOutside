@@ -39,7 +39,12 @@
  /*challenges vooruitgang*/
  
  .finished {
-     border: $moovit_pink solid 2px;
+    //  border: $moovit_pink solid 2px;
      background: #2F8878;
      color: white;
+ }
+ .moovit-banner-aqua{
+     background: url('/img/assets/aqua-bg.jpg');
+     color: white;
+     font-size: x-large;
  }

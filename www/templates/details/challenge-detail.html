@@ -24,7 +24,7 @@
         <div class="item item-divider">
             MoovWalk
         </div>
-        <div class ="item item-balanced">Welcome to the MoovWalk Game!</div>
+        <div class ="item moovit-banner-aqua">Welcome to the MoovWalk Game!</div>
 
         <div class ="item">
             <h3>The Game</h3>
@@ -33,24 +33,35 @@
         <div class="item">
             <h3>My Challenges</h3>
             <i>use grid here</i>
+        <div class="list">
+            <div class="level-progress">
+                <a class="" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
+                   {{level.niveau}}
+                </a>
+            </div>
         </div>
-
-        <button class="button button-positive">
-        {{chal.getNextLevel().niveau}}
-        </button>
-        <div>
-        <span class="badge badge-positive">{{chal.getNextLevel().niveau}}</span>
-            <h3>{{chal.getNextLevel().name}}</h3>
         </div>
-
-        <div class="item item-image">   
-            
-            <!--image-->
+        <div class="level-feature">
             <img ng-src="{{chal.img}}"/>
+            <div class="level-feature-about">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+                    <circle  cx=35 cy=35 r=25 ></circle>
+                    <text class="center" x="35" y="35">{{chal.getNextLevel().niveau}}</text>
+                    <polygon class="cosmetic-triangle" points="0 0, 300 0, 0 300"></polygon>
+                    <text x="10" y="90">{{chal.getNextLevel().name}}</text>
+                </svg>
+                <h3>{{chal.getNextLevel().name}}</h3>
+            </div>
+
         </div>
 
-        <div class="item divider">
+        <div class="item item-divider level-players">
             <!--players-->
+            <div class="player-slider">
+                <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
+                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                </div>
+            </div>
         </div>
 
         <div class="item">

@@ -5,3 +5,64 @@
 .members{
     
 }
+
+.level-feature{
+    position:relative;
+    height:300px;
+    width:100%;
+    img{
+        height:100%;
+    }
+    .level-feature-about{
+        position:absolute;
+        top: 0px;
+        h3{
+            color:white;
+        }
+        svg{
+            height:300px;
+            circle{
+                fill: $moovit_green;
+            }
+            text{
+                fill: white;
+                // text-anchor: middle;
+                font-size:20px;
+                transform: translateY(7px);
+                &.center{
+                    text-anchor: middle;
+                }
+            }
+            
+            .cosmetic-triangle{
+                opacity: 0.2;
+                fill: $moovit-green;
+            }
+        }
+        
+    }
+}
+
+.level-players{
+    img{
+        height:60px;
+        border-radius: 50%;
+    }
+    .padding{
+        background-color: $moovit_gray;
+    }
+    .player{
+        display: inline-block;
+        padding: 0 5px 0 5px;
+    }
+}
+
+.level-progress{
+    
+        display:inline-block;
+        margin : 30px 0px;
+        a{
+        font-size: 20px;
+        padding:15px;
+        }
+}

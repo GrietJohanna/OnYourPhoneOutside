@@ -9815,6 +9815,49 @@ a.button {
   -webkit-transition-duration: 0s;
   transition-duration: 0s; }
 
+.level-feature {
+  position: relative;
+  height: 300px;
+  width: 100%; }
+  .level-feature img {
+    height: 100%; }
+  .level-feature .level-feature-about {
+    position: absolute;
+    top: 0px; }
+    .level-feature .level-feature-about h3 {
+      color: white; }
+    .level-feature .level-feature-about svg {
+      height: 300px; }
+      .level-feature .level-feature-about svg circle {
+        fill: #2F8878; }
+      .level-feature .level-feature-about svg text {
+        fill: white;
+        font-size: 20px;
+        transform: translateY(7px); }
+        .level-feature .level-feature-about svg text.center {
+          text-anchor: middle; }
+      .level-feature .level-feature-about svg .cosmetic-triangle {
+        opacity: 0.2;
+        fill: #2F8878; }
+
+.level-players img {
+  height: 60px;
+  border-radius: 50%; }
+
+.level-players .padding {
+  background-color: #B3B3B3; }
+
+.level-players .player {
+  display: inline-block;
+  padding: 0 5px 0 5px; }
+
+.level-progress {
+  display: inline-block;
+  margin: 30px 0px; }
+  .level-progress a {
+    font-size: 20px;
+    padding: 15px; }
+
 .item-select {
   min-height: 50px; }
 
@@ -9974,6 +10017,10 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
 
 /*challenges vooruitgang*/
 .finished {
-  border: #EF005D solid 2px;
   background: #2F8878;
   color: white; }
+
+.moovit-banner-aqua {
+  background: url("/img/assets/aqua-bg.jpg");
+  color: white;
+  font-size: x-large; }
