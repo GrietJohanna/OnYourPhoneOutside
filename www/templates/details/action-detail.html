@@ -6,6 +6,9 @@
         <h2>{{action.completed}}</h2>
         <h2 ng-show="action.completed">complete</h2>
         <h2 ng-hide="action.completed">todo</h2>
+        <div class="item item-image">
+            <img ng-src="{{image}}"></img>
+        </div>
     </ion-content>
 
     <div class="bar bar-footer bar-balanced">

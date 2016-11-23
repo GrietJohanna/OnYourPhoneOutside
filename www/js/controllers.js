@@ -107,6 +107,7 @@ angular.module('starter.controllers', [])
 
 .controller('ActionDetailCtrl', function($scope, $stateParams, Community, $cordovaCamera) {
     $scope.action = {};
+    $scope.image = {};
     $scope.action = Community.me.getAction($stateParams.actionId);
     // var api_action = ChallengeService.actions.get({ id: $stateParams.actionId }, function() {
     //     if (!!api_action.player) {
@@ -126,21 +127,13 @@ angular.module('starter.controllers', [])
   document.addEventListener("deviceready", function () {
 
     var options = {
-      quality: 50,
-      destinationType: Camera.DestinationType.DATA_URL,
+      destinationType: Camera.DestinationType.FILE_URI,
       sourceType: Camera.PictureSourceType.CAMERA,
-      allowEdit: true,
-      encodingType: Camera.EncodingType.JPEG,
-      targetWidth: 100,
-      targetHeight: 100,
-      popoverOptions: CameraPopoverOptions,
-      saveToPhotoAlbum: false,
-	  correctOrientation:true
     };
 
-    $cordovaCamera.getPicture(options).then(function(imageData) {
-      var image = document.getElementById('myImage');
-      image.src = "data:image/jpeg;base64," + imageData;
+    $cordovaCamera.getPicture(options).then(function(imageURI) {
+      $scope.image = imageURI;
+          $cordovaCamera.cleanup();
     }, function(err) {
       // error
     });
