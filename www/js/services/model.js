@@ -152,13 +152,18 @@ angular.module('starter.services.model', [])
             }
         }
         getNextLevel(){
+            var highest_lvl = 0;
             for (var i = this.levels.length - 1; i >= 0; i--) {
+                
                 for (var j = this.levels[i].actions.length - 1; j >= 0; j--) {
-                    if (this.levels[i].actions[j].completed) {
-                        return this.levels[i];
+                    if (this.levels[i].actions[j].completed === true) {
+                        if(this.levels[i].niveau > highest_lvl){
+                            highest_lvl = this.levels[i].niveau;
+                        }
                     }
                 }
             }
+            return this.levels[highest_lvl+1]
         }
     }
     return Challenge;

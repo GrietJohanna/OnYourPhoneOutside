@@ -165,6 +165,15 @@ angular.module('starter', ['ionic', 'starter.controllers', 'starter.services', '
                 }
             }
         })
+        .state('tab.level-detail', {
+            url: '/levels/:levelId',
+            views: {
+                'tab-challenges': {
+                    templateUrl: 'templates/details/level-detail.html',
+                    controller: 'LevelDetailCtrl'
+                }
+            }
+        })
         .state('tab.action-detail', {
             url: '/actions/:actionId',
             views: {

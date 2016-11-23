@@ -1,0 +1,74 @@
+<ion-view view-title="{{chal.name}}">
+    <ion-content id="challenge-details">
+        <!--<div>
+            <img ng-src="{{chal.img}}" alt="" class="full-image">
+            <span>{{chal.name}}</span>
+        </div>
+        <div class="list">
+            <div class="tabs">
+                <a class="tab-item" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
+                    lvl {{level.niveau}}
+                </a>
+            </div>
+        </div>
+        <div class="list" ng-repeat="level in chal.levels | filter:selected_level">-->
+            <!--<h3>{{level.name}}</h3>-->
+            <!--<a class="item item-icon-left" href="#/tab/actions/{{act.id}}" ng-repeat="act in level.actions">
+                <i class="icon ion-android-bulb"></i> {{act.name}}
+                <span class="item-note">
+                {{act.timeOfDay}}
+                </span>
+            </a>
+        </div>-->
+     <div class="list">
+        <div class="item item-divider">
+            MoovWalk
+        </div>
+        <div class ="item moovit-banner-aqua">Welcome to the MoovWalk Game!</div>
+
+        <div class ="item">
+            <h3>The Game</h3>
+            <p>Because studies show that posfessionals are sitting too much, we want you to help change our culture to a healty corporate culture!</p>
+        </div>
+        <div class="item">
+            <h3>My Challenges</h3>
+            <i>use grid here</i>
+        <div class="list">
+            <div class="level-progress">
+                <a class="" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
+                   {{level.niveau}}
+                </a>
+            </div>
+        </div>
+        </div>
+        <div class="level-feature">
+            <img ng-src="{{chal.img}}"/>
+            <div class="level-feature-about">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+                    <circle  cx=35 cy=35 r=25 ></circle>
+                    <text class="center" x="35" y="35">{{chal.getNextLevel().niveau}}</text>
+                    <polygon class="cosmetic-triangle" points="0 0, 300 0, 0 300"></polygon>
+                    <text x="10" y="90">{{chal.getNextLevel().name}}</text>
+                </svg>
+                <h3>{{chal.getNextLevel().name}}</h3>
+            </div>
+
+        </div>
+
+        <div class="item item-divider level-players">
+            <!--players-->
+            <div class="player-slider">
+                <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
+                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <h3>Ranking
+                <progress max="100" value="{{chal.getProgress()*100}}"></progress>
+            </h3>
+        </div>
+     </div>
+    </ion-content>
+</ion-view>

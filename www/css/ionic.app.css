@@ -9820,7 +9820,8 @@ a.button {
   height: 300px;
   width: 100%; }
   .level-feature img {
-    height: 100%; }
+    width: 100%;
+    vertical-align: middle; }
   .level-feature .level-feature-about {
     position: absolute;
     top: 0px; }
