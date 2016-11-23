@@ -1,6 +1,6 @@
 <ion-view view-title="{{chal.name}}">
-    <ion-content class="padding" id="challenge-details">
-        <div>
+    <ion-content id="challenge-details">
+        <!--<div>
             <img ng-src="{{chal.img}}" alt="" class="full-image">
             <span>{{chal.name}}</span>
         </div>
@@ -11,17 +11,53 @@
                 </a>
             </div>
         </div>
-        <div class="list" ng-repeat="level in chal.levels | filter:selected_level">
+        <div class="list" ng-repeat="level in chal.levels | filter:selected_level">-->
             <!--<h3>{{level.name}}</h3>-->
-            <a class="item item-icon-left" href="#/tab/actions/{{act.id}}" ng-repeat="act in level.actions">
+            <!--<a class="item item-icon-left" href="#/tab/actions/{{act.id}}" ng-repeat="act in level.actions">
                 <i class="icon ion-android-bulb"></i> {{act.name}}
                 <span class="item-note">
                 {{act.timeOfDay}}
                 </span>
             </a>
+        </div>-->
+     <div class="list">
+        <div class="item item-divider">
+            MoovWalk
+        </div>
+        <div class ="item item-balanced">Welcome to the MoovWalk Game!</div>
+
+        <div class ="item">
+            <h3>The Game</h3>
+            <p>Because studies show that posfessionals are sitting too much, we want you to help change our culture to a healty corporate culture!</p>
+        </div>
+        <div class="item">
+            <h3>My Challenges</h3>
+            <i>use grid here</i>
         </div>
 
+        <button class="button button-positive">
+        {{chal.getNextLevel().niveau}}
+        </button>
+        <div>
+        <span class="badge badge-positive">{{chal.getNextLevel().niveau}}</span>
+            <h3>{{chal.getNextLevel().name}}</h3>
+        </div>
 
+        <div class="item item-image">   
+            
+            <!--image-->
+            <img ng-src="{{chal.img}}"/>
+        </div>
 
+        <div class="item divider">
+            <!--players-->
+        </div>
+
+        <div class="item">
+            <h3>Ranking
+                <progress max="100" value="{{chal.getProgress()*100}}"></progress>
+            </h3>
+        </div>
+     </div>
     </ion-content>
 </ion-view>
