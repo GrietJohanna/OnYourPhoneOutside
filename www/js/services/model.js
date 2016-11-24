@@ -112,6 +112,10 @@ angular.module('starter.services.model', [])
             this.madeBy = madeBy;
             this.when = when;
             this.photo = img;
+            this.participants = [];
+        }
+        addParticipant(user){
+            this.participants.push(user);
         }
     }
     return Activity;

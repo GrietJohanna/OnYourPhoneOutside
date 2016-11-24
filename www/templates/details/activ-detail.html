@@ -6,16 +6,16 @@
             <i class="ion-calendar"></i>
             <i class="ion-person-stalker"></i>
             <div class="activ-date  moovit-banner-aqua">
-                <h3>11 feb</h3>
+                <h3>{{activity.when | date : 'd MMM - H:mm '}}</h3>
             </div>  
         </div>
-        <button class="button button-energized cta">Join activity</button>
+        <button class="button button-energized cta" ng-click="subscribe()">Join activity</button>
         <button class="button button-energized cta">Invite Colleagues</button>
         <h1 class="name">{{activity.name}}</h1>
 
         <div class="level-coach ambassador-slider">
-            <h4>by ambassador Isaac Newton</h4>
-            <img src="http://a2.files.biography.com/image/upload/c_fit,cs_srgb,dpr_1.0,h_1200,q_80,w_1200/MTE1ODA0OTcxNzM3MTIyMzE3.jpg" alt="">
+            <h4>by ambassador {{activity.madeBy.name}}</h4>
+            <img ng-src="{{activity.madeBy.photo}}" alt="">
             <p>Calculus differentialis in mathematica est ramus calculi qui proportiones per quas quantitates mutantur investigat. Qui est una ex binis traditionalibus calculi infinitesimalis partibus, quarum alia est calculus integralis.
 Prima proposita studii in calculo differentiali sunt derivativi functionis, notiones cognatae sicut differentiales, et eorum adhibitiones. Derivativus functionis per electam initus valorem proportionem functionis mutatae prope illam valorem initus describit. Ratio derivativi inveniendi differentiatio appellatur. In geometria, derivativus puncti est gradiens lineae tangentis ad graphum functionis ad illum punctum, dummodo derivativus existat et ad illum punctum definiatur. Pro functione valoris realis unius variabilis realis, derivativus functionis ad punctum plerumque optimam approximationem linearem functionis ad illum punctum determinat.
 Calculus differentialis et calculus integralis in theoremate fundamentali calculi coniunguntur, quae dicit differentiationem esse contrarium integrationis.
@@ -28,8 +28,8 @@ Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequation
         <div class="item item-divider level-players">
             <!--players-->
             <div class="player-slider">
-                <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
-                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                <div ng-repeat="participant in activity.participants" class="player">
+                    <img ng-src="{{participant.photo}}" alt="">
                 </div>
             </div>
         </div>

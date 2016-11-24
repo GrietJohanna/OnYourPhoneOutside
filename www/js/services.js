@@ -84,22 +84,40 @@ angular.module('starter.services', ['ngResource'])
     }
     //detail routes
     var getActivity = function (id){
-    //     var activity = CommunityService.activities.get({ id: id }, function() {
+        //     var activity = CommunityService.activities.get({ id: id }, function() {
 
-    //     var ctor = activity.creator; 
-    //     var creator = new Persoon(ctor.name, ctor.id, { 
-    //         photo : django_host.url+""+ctor.picture 
-    //     });
-    //     if (!!activity.creator){
-    //         if(world.users.includes())
-    //     }
+        //     var ctor = activity.creator; 
+        //     var creator = new Persoon(ctor.name, ctor.id, { 
+        //         photo : django_host.url+""+ctor.picture 
+        //     });
+        //     if (!!activity.creator){
+        //         if(world.users.includes())
+        //     }
 
-    //     $scope.activity = new Activity(activity.name, activity.id, { 
-    //         img: django_host.url + "" + activity.picture, 
-    //         when: new Date(activity.start_date),
-    //         madeBy: creator
-    //     });
-    // })
+        //     $scope.activity = new Activity(activity.name, activity.id, { 
+        //         img: django_host.url + "" + activity.picture, 
+        //         when: new Date(activity.start_date),
+        //         madeBy: creator
+        //     });
+        // })
+    }
+
+    var getClub = function(id){
+    //     var club = CommunityService.clubs.get({ id: id }, function() {
+    //     $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
+    // });
+    // return club.$promise;
+    }
+
+    var followClub = function (id){
+        //you can do this with ng-resource, don't Ask me, I don't have time to figure it out right now
+        var clubs = CommunityService.clubs.query({ "limit": 500 }, function() {
+            clubs.forEach(function(element) {
+                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+            }, world.clubs);
+        });
+        return clubs.$promise;
+
     }
 
 
@@ -121,8 +139,16 @@ angular.module('starter.services', ['ngResource'])
 .factory('CommunityService', function($resource, django_host, $http) {
 
     return {
-        activities: $resource(django_host.url + "/api/activity/:id", {}, {}),
-        clubs: $resource(django_host.url + "/api/club/:id", {}, {}),
+        activities: $resource(django_host.url + "/api/activity/:id", {}, {
+            subscribe:{
+                url: '/api/activity/:id/subscribe'
+            }
+        }),
+        clubs: $resource(django_host.url + "/api/club/:id", {}, {
+            subscribe:{
+                url: '/api/club/:id/subscribe'
+            }
+        }),
         users: $resource(django_host.url + "/api/user/:id", {}, {}),
         me: {
             meta: $resource(django_host.url + "/api/me/meta", {}, {}),

@@ -6,8 +6,8 @@
             <i class="ion-heart"></i>
             <i class="ion-person-stalker"></i>  
         </div>
-        <button class="button button-energized cta">Join activity</button>
-        <button class="button button-energized cta">Invite Colleagues</button>
+        <button class="button button-energized cta" ng-click="subscribe()">Follow Club</button>
+        <button class="button button-energized cta" >Invite Colleagues</button>
         <h1 class="name">{{club.name}}</h1>
 
         <div class="level-coach ambassador-slider">
@@ -31,21 +31,15 @@ Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequation
             </div>
         </div>
         <h3>Upcoming Activities</h3>
-        <div class="level-bar row">
-            
-            <div class="col-90" ng-repeat=" i in [1,2,3,4,5,6,7]">
-                <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
-                
-            </div>
-        </div>
 
-
-        <ion-slides  options="options" slider="data.slider">
-            <ion-slide-page ng-repeat=" i in [1,2,3,4,5,6,7]">
-                <div class="box blue">
-                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
-                </div>
-        </ion-slides>
+        <div class="activity-slider">
+            <ion-slides options="options" slider="data.slider">
+                <ion-slide-page ng-repeat=" i in [1,2,3,4,5,6,7]">
+                    <div class="slide-element">
+                        <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                    </div>
+            </ion-slides>
+        </div>  
 
 
 
