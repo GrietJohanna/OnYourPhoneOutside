@@ -194,6 +194,7 @@ angular.module('starter.services.model', [])
                     return this.levels[i];
                 }
             }
+            return this.levels[this.levels.length - 1];
         }
         getPlayers(){
             var players = [];
