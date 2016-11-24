@@ -27,6 +27,7 @@ angular.module('starter.services', ['ngResource'])
             var host = "https://" + subdomain + ".moov-it.eu";
             //check if exists
             window.localStorage.setItem(TENNANT, host);
+            url = host;
         }
     }
     return {

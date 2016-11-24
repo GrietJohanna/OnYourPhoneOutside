@@ -166,10 +166,6 @@ angular.module('starter.controllers', [])
             })
         });
     }
-
-    $scope.selectTenant = function(data) {
-        django_host.setTenant(data.tenant)
-    };
 })
 
 .controller('AccountCtrl', function($scope, $state, Me, $animate, AppUser, CommunityService, AuthService, django_host, Persoon, Club, Activity) {
