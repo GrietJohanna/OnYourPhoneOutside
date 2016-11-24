@@ -1,6 +1,68 @@
 <ion-view view-title="CLUB DETAILS">
     <ion-content class="padding" id="club-details">
-        <div class="club-header">
+       
+            <div class="activity-header" >
+            <img src="{{club.photo}}" alt="" class="full-image">
+            <i class="ion-heart"></i>
+            <i class="ion-person-stalker"></i>  
+        </div>
+        <button class="button button-energized cta">Join activity</button>
+        <button class="button button-energized cta">Invite Colleagues</button>
+        <h1 class="name">{{club.name}}</h1>
+
+        <div class="level-coach ambassador-slider">
+            <h4>by ambassador Isaac Newton</h4>
+            <img src="http://a2.files.biography.com/image/upload/c_fit,cs_srgb,dpr_1.0,h_1200,q_80,w_1200/MTE1ODA0OTcxNzM3MTIyMzE3.jpg" alt="">
+            <p>Calculus differentialis in mathematica est ramus calculi qui proportiones per quas quantitates mutantur investigat. Qui est una ex binis traditionalibus calculi infinitesimalis partibus, quarum alia est calculus integralis.
+Prima proposita studii in calculo differentiali sunt derivativi functionis, notiones cognatae sicut differentiales, et eorum adhibitiones. Derivativus functionis per electam initus valorem proportionem functionis mutatae prope illam valorem initus describit. Ratio derivativi inveniendi differentiatio appellatur. In geometria, derivativus puncti est gradiens lineae tangentis ad graphum functionis ad illum punctum, dummodo derivativus existat et ad illum punctum definiatur. Pro functione valoris realis unius variabilis realis, derivativus functionis ad punctum plerumque optimam approximationem linearem functionis ad illum punctum determinat.
+Calculus differentialis et calculus integralis in theoremate fundamentali calculi coniunguntur, quae dicit differentiationem esse contrarium integrationis.
+Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequationes quae derivativos implicant aequationes differentiales appellantur et fundamentales in phaenomenis naturalibus describendis sunt. Derivativi et eorum generalizationes in multis mathematicae ramis inveniuntur, inter quos sunt enodatio complexa, enodatio functionalis, geometria differentialis, ratio mensuralis, et algebra abstracta.</p>
+            <h3><a href="">Read More</a></h3>
+        </div>
+        <div class="activity-club">
+        </div>
+        
+        <div class="item item-divider level-players">
+            <h3>Members</h3>
+            <div class="player-slider">
+                <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
+                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                </div>
+            </div>
+        </div>
+        <h3>Upcoming Activities</h3>
+        <div class="level-bar row">
+            
+            <div class="col-90" ng-repeat=" i in [1,2,3,4,5,6,7]">
+                <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                
+            </div>
+        </div>
+
+
+        <ion-slides  options="options" slider="data.slider">
+            <ion-slide-page ng-repeat=" i in [1,2,3,4,5,6,7]">
+                <div class="box blue">
+                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                </div>
+        </ion-slides>
+
+
+
+
+        <div class="secondary-cta">
+            <button class="button button-energized cta">Unsubscribe</button>
+            <button class="button button-energized cta">Invite Colleagues</button>
+        </div>
+        <div style="padding:100px;">
+        </div>
+
+    </ion-content>
+</ion-view>
+
+<!--
+
+     <div class="club-header">
             <img src="{{club.photo}}" alt="" class="full-image">
             <h1>{{club.name}}</h1>
             <h2></h2>
@@ -17,10 +79,13 @@
         </div>
 
 
-    </ion-content>
-</ion-view>
 
-<!--<div class="bar bar-footer bar-balanced">
+
+
+
+
+
+<div class="bar bar-footer bar-balanced">
     <button class="button button-balanced">Left</button>
     <button class="button button-balanced">Right</button>
 </div>-->

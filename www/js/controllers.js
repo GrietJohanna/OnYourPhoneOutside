@@ -79,6 +79,38 @@ angular.module('starter.controllers', [])
     var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
         $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
     })
+        $scope.data = {};
+        $scope.data.bgColors = [];
+        $scope.data.currentPage = 0;
+
+        for (var i = 0; i < 10; i++) {
+            $scope.data.bgColors.push("bgColor_" + i);
+        }
+
+        var setupSlider = function() {
+            //some options to pass to our slider
+            $scope.data.sliderOptions = {
+            initialSlide: 0,
+            direction: 'horizontal', //or vertical
+            speed: 300 //0.3s transition
+            };
+
+            //create delegate reference to link with slider
+            $scope.data.sliderDelegate = null;
+
+            //watch our sliderDelegate reference, and use it when it becomes available
+            $scope.$watch('data.sliderDelegate', function(newVal, oldVal) {
+            if (newVal != null) {
+                $scope.data.sliderDelegate.on('slideChangeEnd', function() {
+                $scope.data.currentPage = $scope.data.sliderDelegate.activeIndex;
+                //use $scope.$apply() to refresh any content external to the slider
+                $scope.$apply();
+                });
+            }
+            });
+        };
+
+  setupSlider();
 })
 
 .controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams, Persoon) {
@@ -111,7 +143,7 @@ angular.module('starter.controllers', [])
 
 .controller('ActionDetailCtrl', function($scope, Me, $stateParams, ChallengeService, Action, Community) {
     $scope.action = {};
-    $scope.action = Community.me.getAction($stateParams.actionId);
+    $scope.action = Community.me.getAction($stateParams.actionId);µ
     // var api_action = ChallengeService.actions.get({ id: $stateParams.actionId }, function() {
     //     if (!!api_action.player) {
     //         if (api_action.player.includes(Me.id)) var completed = true;

@@ -124,11 +124,44 @@
     }
 }
 
-
 .col-50{
     a{
         img{
             width:100%;
         }
     }
+}
+
+.activity-header{
+    position: relative;
+    .activ-date {
+        position: absolute;
+        left: 0px;
+        bottom: 75px;
+        padding-left: 50px;
+        vertical-align: middle;
+        h3{
+            color:white;
+            font-size: 30px;
+            margin: 5px;
+        }
+    }
+    i{
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 50px;
+        color: white;
+    }
+    .ion-person-stalker{
+        top : 70px;
+    }
+}
+.name{
+    text-transform: capitalize;
+    text-align: center;
+}
+
+.cta{
+    text-transform: capitalize;
 }

@@ -9902,6 +9902,34 @@ a.button {
 .col-50 a img {
   width: 100%; }
 
+.activity-header {
+  position: relative; }
+  .activity-header .activ-date {
+    position: absolute;
+    left: 0px;
+    bottom: 75px;
+    padding-left: 50px;
+    vertical-align: middle; }
+    .activity-header .activ-date h3 {
+      color: white;
+      font-size: 30px;
+      margin: 5px; }
+  .activity-header i {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 50px;
+    color: white; }
+  .activity-header .ion-person-stalker {
+    top: 70px; }
+
+.name {
+  text-transform: capitalize;
+  text-align: center; }
+
+.cta {
+  text-transform: capitalize; }
+
 .item-select {
   min-height: 50px; }
 
@@ -10065,6 +10093,6 @@ ion-tabs.tabs-striped.tabs-color-active-balanced .tab-item.activated {
   color: white; }
 
 .moovit-banner-aqua {
-  background: url("/img/assets/aqua-bg.jpg");
+  background: url("/img/assets/aqua-bg.jpg") #2F8878;
   color: white;
   font-size: x-large; }
