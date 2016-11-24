@@ -1,31 +1,35 @@
 <ion-view view-title="{{chal.name}}">
     <ion-content id="challenge-details">
-        <!--<div>
-            <img ng-src="{{chal.img}}" alt="" class="full-image">
-            <span>{{chal.name}}</span>
-        </div>
-        <div class="list">
-            <div class="tabs">
-                <a class="tab-item" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat="level in chal.levels | orderBy: 'niveau'" ng-click="switch(level.id)">
-                    lvl {{level.niveau}}
+
+     <div class="list">
+<!--
+         <div class="item">
+            <div class="tabs">  get challenge, make non clickable  ng-repeat="level in chal.levels | orderBy: 'niveau'" 
+                <a class="tab-item" ng-class="{finished: level.isComplete(),active:selected_level.id == level.id}" ng-repeat=" i in [1,2,3,4,5,6,7]" ng-click="switch(level.id)">
+                    {{i}}
                 </a>
             </div>
         </div>
-        <div class="list" ng-repeat="level in chal.levels | filter:selected_level">-->
-            <!--<h3>{{level.name}}</h3>-->
-            <!--<a class="item item-icon-left" href="#/tab/actions/{{act.id}}" ng-repeat="act in level.actions">
-                <i class="icon ion-android-bulb"></i> {{act.name}}
-                <span class="item-note">
-                {{act.timeOfDay}}
-                </span>
-            </a>
-        </div>-->
-     <div class="list">
+ -->
+        <div class="item level-bar row">
+            <div class="col" ng-repeat=" i in [1,2,3,4,5,6,7]">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="60" height="40">
+                    <circle cx="20" cy="20" r="20"></circle>
+                    <polygon points="30 3, 60 20, 30 37"></polygon>
+                    <text class="center" x="20" y="20">{{i}}</text>
+                </svg>
+            </div>
+        </div>
+
         <div class="item item-divider">
             MoovWalk
         </div>
         <div class ="item moovit-banner-aqua">Welcome to the MoovWalk Game!</div>
+        
+        <h2>What Do you know about sitting decease?</h2>
 
+        
+        <!--
         <div class ="item">
             <h3>The Game</h3>
             <p>Because studies show that posfessionals are sitting too much, we want you to help change our culture to a healty corporate culture!</p>
@@ -41,8 +45,9 @@
             </div>
         </div>
         </div>
+        -->
         <div class="level-feature">
-            <img ng-src="{{chal.img}}"/>
+            <img ng-src="http://fom.moov-it.eu/media/challenge_pictures/1103nntvslapstick.jpg"/>
             <div class="level-feature-about">
                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <circle  cx=35 cy=35 r=25 ></circle>
@@ -54,20 +59,43 @@
             </div>
 
         </div>
+        <div class="level-coach">
+            <h3>Did you know?</h3>
+            <h4>by and expert Isaac Newton</h4>
+            <img src="http://a2.files.biography.com/image/upload/c_fit,cs_srgb,dpr_1.0,h_1200,q_80,w_1200/MTE1ODA0OTcxNzM3MTIyMzE3.jpg" alt="">
+            <p>Calculus differentialis in mathematica est ramus calculi qui proportiones per quas quantitates mutantur investigat. Qui est una ex binis traditionalibus calculi infinitesimalis partibus, quarum alia est calculus integralis.
+Prima proposita studii in calculo differentiali sunt derivativi functionis, notiones cognatae sicut differentiales, et eorum adhibitiones. Derivativus functionis per electam initus valorem proportionem functionis mutatae prope illam valorem initus describit. Ratio derivativi inveniendi differentiatio appellatur. In geometria, derivativus puncti est gradiens lineae tangentis ad graphum functionis ad illum punctum, dummodo derivativus existat et ad illum punctum definiatur. Pro functione valoris realis unius variabilis realis, derivativus functionis ad punctum plerumque optimam approximationem linearem functionis ad illum punctum determinat.
+Calculus differentialis et calculus integralis in theoremate fundamentali calculi coniunguntur, quae dicit differentiationem esse contrarium integrationis.
+Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequationes quae derivativos implicant aequationes differentiales appellantur et fundamentales in phaenomenis naturalibus describendis sunt. Derivativi et eorum generalizationes in multis mathematicae ramis inveniuntur, inter quos sunt enodatio complexa, enodatio functionalis, geometria differentialis, ratio mensuralis, et algebra abstracta.</p>
+            <h3><a href="">Read More</a></h3>
+        </div>
 
+        <div class="level-actions">
+            <h3>How do you wanna complete this challenge?</h3>
+            <div class="row">
+            <div class="col-50" ng-repeat="i in [1,2,3,4]">
+                <a class="" href="#/tab/actions/{{act.id}}" > <!-- ng-repeat="act in level.actions"> -->
+                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="" >
+                
+                    <span class="item-note">
+                    {{act.name}}
+                    </span>
+                </a>
+            </div>
+            </div>  
+        </div>
+        <!--
         <div class="item item-divider level-players">
-            <!--players-->
             <div class="player-slider">
                 <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
                     <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
                 </div>
             </div>
         </div>
-
+        -->
         <div class="item">
-            <h3>Ranking
-                <progress max="100" value="{{chal.getProgress()*100}}"></progress>
-            </h3>
+            <h3>Have any questions?</h3>
+            <h3>Don't heditate to contact us!</h3>
         </div>
      </div>
     </ion-content>

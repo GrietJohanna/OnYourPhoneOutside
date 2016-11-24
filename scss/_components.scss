@@ -67,3 +67,41 @@
         padding:15px;
         }
 }
+.level-coach{
+    text-align: center;
+    img{
+        width:30%;
+        border-radius: 50%;
+    }
+}
+
+.level-actions{
+    .row{
+        flex-wrap: wrap;
+    }
+}
+.level-bar{
+    div{
+        text-align: center;
+        padding: 0px;
+    svg{
+        fill: $moovit_green;
+        text{
+            fill:white;
+            transform: translateY(5px);
+                &.center{
+                    text-anchor: middle;
+                }
+        }
+    }
+    }
+}
+
+
+.col-50{
+    a{
+        img{
+            width:100%;
+        }
+    }
+}

@@ -9859,6 +9859,29 @@ a.button {
     font-size: 20px;
     padding: 15px; }
 
+.level-coach {
+  text-align: center; }
+  .level-coach img {
+    width: 30%;
+    border-radius: 50%; }
+
+.level-actions .row {
+  flex-wrap: wrap; }
+
+.level-bar div {
+  text-align: center;
+  padding: 0px; }
+  .level-bar div svg {
+    fill: #2F8878; }
+    .level-bar div svg text {
+      fill: white;
+      transform: translateY(5px); }
+      .level-bar div svg text.center {
+        text-anchor: middle; }
+
+.col-50 a img {
+  width: 100%; }
+
 .item-select {
   min-height: 50px; }
 

@@ -105,6 +105,10 @@ angular.module('starter.controllers', [])
     }
 })
 
+.controller('LevelDetailCtrl', function($scope, Me, $stateParams,Community) {
+    $scope.level = Community.me.getLevel ($stateParams.levelId);
+})
+
 .controller('ActionDetailCtrl', function($scope, Me, $stateParams, ChallengeService, Action, Community) {
     $scope.action = {};
     $scope.action = Community.me.getAction($stateParams.actionId);

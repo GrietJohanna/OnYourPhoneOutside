@@ -66,6 +66,17 @@ angular.module('starter.services.model', [])
             }
 
         }
+
+        getLevel(id){
+            for (var c = this.challenges.length - 1; c >= 0; c--) {
+                for (var i = this.challenges[c].levels.length - 1; i >= 0; i--) {
+                    if (this.challenges[c].levels[i].id == id) {
+                        return this.challenges[c].levels[i];
+                    }
+                }
+            }
+        }
+
         getAction(id){
             for (var c = this.challenges.length - 1; c >= 0; c--) {
                 for (var i = this.challenges[c].levels.length - 1; i >= 0; i--) {
@@ -151,6 +162,14 @@ angular.module('starter.services.model', [])
                 }
             }
         }
+        getLevel(id){
+            for (var i = this.levels.length - 1; i >= 0; i--) {
+                if (this.levels[i].id == id) {
+                    return this.levels[i];
+                }
+            }
+        }
+
         getNextLevel(){
             var highest_lvl = 0;
             for (var i = this.levels.length - 1; i >= 0; i--) {
