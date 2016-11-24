@@ -99,6 +99,10 @@ angular.module('starter.services.model', [])
             super(name, id, { photo });
             this.location = location;
             this.streetname = streetname;
+            this.members = [];
+        }
+        addMember(user){
+            this.members.push(user);
         }
     }
     return Club;
@@ -113,9 +117,18 @@ angular.module('starter.services.model', [])
             this.when = when;
             this.photo = img;
             this.participants = [];
+            this.ambassadors = [];
         }
         addParticipant(user){
             this.participants.push(user);
+        }
+        addAmbassador(user, message){
+            this.ambassadors.push(
+                {
+                    user: user,
+                    message : message
+                }
+            );
         }
     }
     return Activity;
@@ -188,24 +201,42 @@ angular.module('starter.services.model', [])
             }
             return this.levels[highest_lvl+1]
         }
+        getPlayers(){
+            var players = [];
+            for( var level of this.levels){
+                for( var action of level.actions){
+                    for( var player of action.players){
+                        if(!players.includes(player)){
+                            players.push(player);
+                        }
+                    }
+                }
+            }
+            return players;
+        }
     }
     return Challenge;
 })
 
 .factory('Level', function() {
     class Level {
-        constructor(name, id, description, challenge, niveau, actions) { //img is optioneel, date is verplicht
+        constructor(name, id, description, challenge, niveau, actions, {img} = {img:""}) { //img is optioneel, date is verplicht
             this.name = name;
             this.id = id;
+            this.img = img;
             this.description = description;
             this.challenge = challenge;
             this.niveau = niveau;
             this.actions = actions;
+            this.expert = {}
         }
         isComplete() {
             for (let action of this.actions) {
                 if (action.isComplete()) return true;
             }
+        }
+        addExpert(user, message){
+            this.expert.push({user:user, message:message});
         }
     }
     return Level;
@@ -213,13 +244,15 @@ angular.module('starter.services.model', [])
 
 .factory('Action', function() {
     class Action {
-        constructor(id, level, name, description, timeOfDay, completed) {
+        constructor(id, level, name, description, timeOfDay, completed, {img}={img:""}) {
             this.id = id;
             this.level = level;
+            this.img = img;
             this.name = name;
             this.description = description;
             this.timeOfDay = timeOfDay;
             this.completed = completed;
+            this.players = [];
         }
         isComplete() {
             return this.completed;

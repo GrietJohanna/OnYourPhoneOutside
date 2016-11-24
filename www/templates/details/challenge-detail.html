@@ -58,8 +58,8 @@
         <div class="item item-divider level-players">
             <!--players-->
             <div class="player-slider">
-                <div ng-repeat="i in [1,2,3,4,5,6,7]" class="player">
-                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="">
+                <div ng-repeat="player in chal.getPlayers()" class="player">
+                    <img ng-src="{{player.photo}}" alt="">
                 </div>
             </div>
         </div>
