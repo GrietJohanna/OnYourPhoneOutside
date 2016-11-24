@@ -67,6 +67,12 @@
         padding:15px;
         }
 }
+.level-header{
+    h2{
+        text-align: center;
+    }
+}
+
 .level-coach{
     text-align: center;
     img{
@@ -79,21 +85,42 @@
     .row{
         flex-wrap: wrap;
     }
+    h3{
+        text-align: center;
+    }
+    .col-50{
+        a{
+            position:relative;
+            .item-note{
+                position: absolute;
+                bottom: 0px;
+                left: 0px;
+                right:0px;
+                height:50px;
+                background: $moovit_green;
+                opacity: 0.7;
+                h3{
+                    margin:10px;
+                    color:white;
+                }
+            }
+        }
+    }
 }
 .level-bar{
     div{
         text-align: center;
         padding: 0px;
-    svg{
-        fill: $moovit_green;
-        text{
-            fill:white;
-            transform: translateY(5px);
-                &.center{
-                    text-anchor: middle;
-                }
+        svg{
+            fill: $moovit_green;
+            text{
+                fill:white;
+                transform: translateY(5px);
+                    &.center{
+                        text-anchor: middle;
+                    }
+            }
         }
-    }
     }
 }
 

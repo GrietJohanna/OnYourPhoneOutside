@@ -9859,6 +9859,9 @@ a.button {
     font-size: 20px;
     padding: 15px; }
 
+.level-header h2 {
+  text-align: center; }
+
 .level-coach {
   text-align: center; }
   .level-coach img {
@@ -9867,6 +9870,23 @@ a.button {
 
 .level-actions .row {
   flex-wrap: wrap; }
+
+.level-actions h3 {
+  text-align: center; }
+
+.level-actions .col-50 a {
+  position: relative; }
+  .level-actions .col-50 a .item-note {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+    height: 50px;
+    background: #2F8878;
+    opacity: 0.7; }
+    .level-actions .col-50 a .item-note h3 {
+      margin: 10px;
+      color: white; }
 
 .level-bar div {
   text-align: center;

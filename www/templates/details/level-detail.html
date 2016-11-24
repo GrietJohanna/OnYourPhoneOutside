@@ -11,6 +11,7 @@
             </div>
         </div>
  -->
+        <div class ="item moovit-banner-aqua">Welcome to the MoovWalk Game!</div>
         <div class="item level-bar row">
             <div class="col" ng-repeat=" i in [1,2,3,4,5,6,7]">
                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="60" height="40">
@@ -20,14 +21,11 @@
                 </svg>
             </div>
         </div>
-
-        <div class="item item-divider">
-            MoovWalk
-        </div>
-        <div class ="item moovit-banner-aqua">Welcome to the MoovWalk Game!</div>
         
-        <h2>What Do you know about sitting decease?</h2>
-
+        <div class="level-header">
+            <h2>What Do you know about sitting decease?</h2>
+        </div>
+        
         
         <!--
         <div class ="item">
@@ -77,9 +75,11 @@ Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequation
                 <a class="" href="#/tab/actions/{{act.id}}" > <!-- ng-repeat="act in level.actions"> -->
                     <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="" >
                 
-                    <span class="item-note">
-                    {{act.name}}
-                    </span>
+                    <div class="item-note">
+                        <h3>
+                         {{$index+1}}. Read Article
+                        </h3>
+                    </div>
                 </a>
             </div>
             </div>  
