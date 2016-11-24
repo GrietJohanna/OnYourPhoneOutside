@@ -13,25 +13,28 @@ angular.module('starter.services', ['ngResource'])
 .factory('django_host', function() {
     var TENNANT = 'community';
 
-    var url = window.localStorage.getItem(TENNANT);
-    if (!url) {
-        url = 'https://fom.moov-it.eu';
+    this.url = window.localStorage.getItem(TENNANT);
+    if (!this.url) {
+        this.url = 'https://fom.moov-it.eu';
     }
 
     var setTenant = function(subdomain) {
-        // if input is alphabetical word
+        // if field is not empty
         if (!subdomain || subdomain.length === 0) {
             return;
         }
+        // if input is alphabetical word
         if (subdomain.match(/\w+/)) {
             var host = "https://" + subdomain + ".moov-it.eu";
-            //check if exists
+            if(subdomain == "devOps"){
+                host = "http://demo.moovit.eu";
+            }
             window.localStorage.setItem(TENNANT, host);
-            url = host;
+            this.url = host;
         }
     }
     return {
-        url: url,
+        url: this.url,
         setTenant: setTenant
     }
 })
