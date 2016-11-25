@@ -56,7 +56,9 @@ angular.module('starter.services', ['ngResource'])
     var getClubs = function(){
         var clubs = CommunityService.clubs.query({ "limit": 500 }, function() {
             clubs.forEach(function(element) {
-                this.push(new Club(element.name, element.id, { photo: django_host.url + "" + element.picture }));
+                let this_club = new Club(element.name, element.id, { photo: django_host.url + "" + element.picture });
+
+                this.push(this_club);
             }, world.clubs);
         });
         return clubs.$promise;

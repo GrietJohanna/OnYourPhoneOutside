@@ -75,9 +75,16 @@ angular.module('starter.controllers', [])
     $scope.chat = Chats.get($stateParams.chatId);
 })
 
-.controller('ClubDetailCtrl', function($scope, $stateParams, Club, CommunityService, django_host) {
+.controller('ClubDetailCtrl', function($scope, $stateParams, Club, CommunityService, django_host, Persoon) {
     var club = CommunityService.clubs.get({ id: $stateParams.clubId }, function() {
         $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
+                for(let p of club.participants){
+                    $scope.club.addMember( new Persoon(p.name, p.id, { photo: django_host.url + "" + p.picture}))
+                }
+                for(let a of club.ambassadors){
+                    $scope.club.addAmbassador( new Persoon(a.user.name, a.user.id, { photo: django_host.url + "" + a.user.picture}),a.message);
+                }
+                //if not exists add to world repo
     })
 
     $scope.subscribe = function(){

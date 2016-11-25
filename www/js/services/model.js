@@ -95,14 +95,23 @@ angular.module('starter.services.model', [])
 
 .factory('Club', function(Actor) {
     class Club extends Actor {
-        constructor(name, id, { photo, location, streetname } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: "" }) { //set default club foto
+        constructor(name, id, { photo, location, streetname, description } = { photo: "img/clubs/PYoga.jpg", location: "", streetname: ""}) { //set default club foto
             super(name, id, { photo });
             this.location = location;
             this.streetname = streetname;
+            this.ambassadors = [];
             this.members = [];
         }
         addMember(user){
             this.members.push(user);
+        }
+        addAmbassador(user, message){
+            this.ambassadors.push(
+                {
+                    user: user,
+                    message : message
+                }
+            );
         }
     }
     return Club;
