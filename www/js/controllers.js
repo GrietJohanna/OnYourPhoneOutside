@@ -96,7 +96,7 @@ angular.module('starter.controllers', [])
     
 })
 
-.controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams, Persoon) {
+.controller('ActivDetailCtrl', function($scope, CommunityService, Activity, django_host, $stateParams, Persoon, Calendar) {
     var activity = CommunityService.activities.get({ id: $stateParams.activId }, function() {
         var ctor = activity.creator; 
         var creator = new Persoon(ctor.name, ctor.id, { 
@@ -122,6 +122,11 @@ angular.module('starter.controllers', [])
             madeBy: creator
         });
         })
+    }
+
+    $scope.addToCalendar = function(){
+        Calendar.createEvent();
+        console.log('controller launch calendar');
     }
 })
 
