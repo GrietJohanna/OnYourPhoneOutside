@@ -75,9 +75,9 @@ angular.module('starter.services', ['ngResource'])
                             if (api_action.player.includes(global_user.id)) var completed = true;
                             else var completed = false;
                         } else completed = false;
-                        actions.push(new Action(api_action.id, api_level.id, api_action.name, api_action.description, api_action.timeOfDay, completed))
+                        actions.push(new Action(api_action.id, api_level.id, api_action.name, api_action.description, api_action.timeOfDay, completed,{img : api_action.action_picture}))
                     }
-                    levels.push(new Level(api_level.name, api_level.id, api_level.description, api_level.challenge, api_level.niveau, actions))
+                    levels.push(new Level(api_level.name, api_level.id, api_level.description, api_level.challenge, api_level.niveau, actions, {img : api_level.level_picture}))
                 }
                 var challenge_obj = new Challenge(element.name, element.id, element.description, element.focus, element.start_date, element.challenge_picture, levels);
                 this.addChallenge(challenge_obj);

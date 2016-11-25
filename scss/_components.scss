@@ -13,6 +13,7 @@
     img{
         width:100%;
         vertical-align: middle;
+        height:300px;
     }
     .level-feature-about{
         position:absolute;
@@ -79,6 +80,9 @@
         width:30%;
         border-radius: 50%;
     }
+    h3{
+        margin-top: 20px;
+    }
 }
 
 .level-actions{
@@ -128,6 +132,7 @@
     a{
         img{
             width:100%;
+            height:200px;
         }
     }
 }

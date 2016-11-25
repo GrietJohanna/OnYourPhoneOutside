@@ -45,7 +45,7 @@
         </div>
         -->
         <div class="level-feature">
-            <img ng-src="http://fom.moov-it.eu/media/challenge_pictures/1103nntvslapstick.jpg"/>
+            <img ng-src="{{level.img}}"/>
             <div class="level-feature-about">
                 <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
                     <circle  cx=35 cy=35 r=25 ></circle>
@@ -72,7 +72,7 @@ Derivativi ad maxima et minima functionis invenienda saepe adhibentur. Aequation
             <div class="row">
             <div class="col-50" ng-repeat="action in level.actions">
                 <a class="" href="#/tab/actions/{{action.id}}" > <!-- ng-repeat="act in level.actions"> -->
-                    <img src="https://fom.moov-it.eu/media/profile_pictures/AAEAAQAAAAAAAAZIAAAAJDIwODhkOWQ1LTdkOTAtNGNkMS04NmIwLWMyZDAxNDI5YzZhMg.jpg.300x300_q85_crop-smart.jpg" alt="" >
+                    <img src="{{ action.img ||'/img/assets/aqua-bg.jpg'}}" alt="" >
 
                     <div class="item-note">
                         <h3>
