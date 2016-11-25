@@ -145,12 +145,12 @@ angular.module('starter.services', ['ngResource'])
     return {
         activities: $resource(django_host.url + "/api/activity/:id", {}, {
             subscribe:{
-                url: '/api/activity/:id/subscribe'
+                url: django_host.url +'/api/activity/:id/subscribe'
             }
         }),
         clubs: $resource(django_host.url + "/api/club/:id", {}, {
             subscribe:{
-                url: '/api/club/:id/subscribe'
+                url: django_host.url +'/api/club/:id/subscribe'
             }
         }),
         users: $resource(django_host.url + "/api/user/:id", {}, {}),

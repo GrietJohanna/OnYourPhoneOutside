@@ -109,7 +109,11 @@ angular.module('starter.controllers', [])
     })
     $scope.subscribe = function(){
         CommunityService.activities.subscribe({ id: $stateParams.activId }, function(){
-             $scope.club = new Club(club.name, club.id, { photo: django_host.url + "" + club.picture })
+             $scope.activity = new Activity(activity.name, activity.id, { 
+            img: django_host.url + "" + activity.picture, 
+            when: new Date(activity.start_date),
+            madeBy: creator
+        });
         })
     }
 })
